@@ -76,6 +76,7 @@ export interface EmployeeProfile {
   jobTitleEn: string;
   gradeCode: number;
   grade: string;
+  natureOfWorkAllowance: number;
   maritalStatus: 'married' | 'single' | 'divorced' | 'widowed';
   dateOfBirth: string;
   hireDate: string;

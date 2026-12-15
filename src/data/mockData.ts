@@ -529,6 +529,7 @@ export const INITIAL_PROFILE: EmployeeProfile = {
   jobTitleEn: 'HR Information Systems Specialist',
   gradeCode: 11,
   grade: 'الدرجة الحادية عشرة (Grade 11)',
+  natureOfWorkAllowance: 60,
   maritalStatus: 'married',
   dateOfBirth: '1991-04-18',
   hireDate: '2016-09-04',
@@ -601,10 +602,13 @@ export const INITIAL_PROFILE: EmployeeProfile = {
   ],
 };
 
-export function generatePayslipsForGrade(gradeCode: number): PayslipRecord[] {
+export function generatePayslipsForGrade(
+  gradeCode: number,
+  natureOfWorkAllowance = 60
+): PayslipRecord[] {
   const grade =
     OMAN_SALARY_GRADES.find((g) => g.code === gradeCode) ??
-    OMAN_SALARY_GRADES.find((g) => g.code === 9)!;
+    OMAN_SALARY_GRADES.find((g) => g.code === 11)!;
 
   const months = [
     { mAr: 'نوفمبر', mEn: 'NOV', fullEn: 'November', year: 2026, day: '25', run: '904210', hasIncrement: true },
@@ -622,16 +626,26 @@ export function generatePayslipsForGrade(gradeCode: number): PayslipRecord[] {
   ];
 
   return months.map((m) => {
-    // Exact Royal Decree 78/2013 base for 2026, and minus 1 increment or exact base for Dec 2025
+    // Exact Royal Decree 78/2013 base for 2026 (400 + 385 allowances + 60 nature of work = 845 -> net 777.400)
     const basic = m.hasIncrement ? grade.basic : Math.max(200, grade.basic - grade.periodicIncrement);
     const earnings = [
       { code: 'BASIC', labelAr: 'الراتب الأساسي (جدول 78/2013)', labelEn: 'Basic Salary (RD 78/2013)', amount: basic },
       { code: 'HOUSING', labelAr: 'بدل السكن', labelEn: 'Housing Allowance', amount: grade.housing },
+      { code: 'COLA', labelAr: 'علاوة غلاء المعيشة', labelEn: 'Cost of Living Allowance', amount: grade.costOfLiving },
+      { code: 'TRANSPORT', labelAr: 'بدل النقل (الانتقال)', labelEn: 'Transport Allowance', amount: grade.transport },
+      ...(natureOfWorkAllowance > 0
+        ? [
+            {
+              code: 'NATURE',
+              labelAr: 'علاوة طبيعة عمل',
+              labelEn: 'Nature of Work Allowance',
+              amount: natureOfWorkAllowance,
+            },
+          ]
+        : []),
       { code: 'ELECTRICITY', labelAr: 'بدل الكهرباء', labelEn: 'Electricity Allowance', amount: grade.electricity },
       { code: 'WATER', labelAr: 'بدل الماء', labelEn: 'Water Allowance', amount: grade.water },
-      { code: 'TRANSPORT', labelAr: 'بدل النقل (الانتقال)', labelEn: 'Transport Allowance', amount: grade.transport },
       { code: 'PHONE', labelAr: 'بدل الهاتف', labelEn: 'Telephone Allowance', amount: grade.telephone },
-      { code: 'COLA', labelAr: 'علاوة غلاء المعيشة', labelEn: 'Cost of Living Allowance', amount: grade.costOfLiving },
     ];
 
     const grossPay = Number(earnings.reduce((s, e) => s + e.amount, 0).toFixed(3));
@@ -678,7 +692,7 @@ export function generatePayslipsForGrade(gradeCode: number): PayslipRecord[] {
   });
 }
 
-export const INITIAL_PAYSLIPS: PayslipRecord[] = generatePayslipsForGrade(11);
+export const INITIAL_PAYSLIPS: PayslipRecord[] = generatePayslipsForGrade(11, 60);
 
 export const INITIAL_ABSENCES: AbsenceRecord[] = [
   {

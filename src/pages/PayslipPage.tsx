@@ -25,8 +25,15 @@ import { OMAN_SALARY_GRADES } from '../data/mockData';
 import { formatOMR } from '../i18n/translations';
 
 export const PayslipPage: React.FC = () => {
-  const { payslips, profile, preferences, updatePreferences, changeSalaryGrade, pushToast } =
-    useMawrid();
+  const {
+    payslips,
+    profile,
+    preferences,
+    updatePreferences,
+    changeSalaryGrade,
+    setNatureOfWorkAllowance,
+    pushToast,
+  } = useMawrid();
   const lang = preferences.language;
   const isAr = lang === 'ar';
   const masked = preferences.hideSalaryAmounts;
@@ -152,6 +159,22 @@ export const PayslipPage: React.FC = () => {
                     : `${g.nameEn} (Basic OMR ${g.basic})`}
                 </option>
               ))}
+            </select>
+          </div>
+
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              {isAr ? 'طبيعة العمل:' : 'Nature of Work:'}
+            </label>
+            <select
+              value={profile.natureOfWorkAllowance ?? 60}
+              onChange={(e) => setNatureOfWorkAllowance(Number(e.target.value))}
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-[#1D4A6D] dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:w-auto sm:text-sm"
+            >
+              <option value={60}>{isAr ? '60 ر.ع (مفعّلة)' : 'OMR 60'}</option>
+              <option value={0}>{isAr ? '0 ر.ع (بدون)' : 'OMR 0 (None)'}</option>
+              <option value={90}>{isAr ? '90 ر.ع' : 'OMR 90'}</option>
+              <option value={120}>{isAr ? '120 ر.ع' : 'OMR 120'}</option>
             </select>
           </div>
         </div>

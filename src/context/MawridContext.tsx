@@ -35,7 +35,7 @@ import type {
   WorklistItem,
 } from '../types/hrss';
 
-const STORAGE_KEY = 'mawrid_v2_demo_state_v3';
+const STORAGE_KEY = 'mawrid_v2_demo_state_v4';
 
 interface PersistedState {
   profile: EmployeeProfile;
@@ -109,6 +109,7 @@ interface MawridContextValue {
   updatePreferences: (patch: Partial<PreferencesState>) => void;
   toggleFavorite: (page: NavPageId) => void;
   changeSalaryGrade: (gradeCode: number) => void;
+  setNatureOfWorkAllowance: (amount: number) => void;
   updateBasicDetails: (patch: Partial<Pick<EmployeeProfile, 'maritalStatus' | 'organizationEmail'>>) => void;
   upsertPhone: (phone: PhoneRecord) => void;
   deletePhone: (id: string) => void;
@@ -194,9 +195,23 @@ export const MawridProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const todayISO = () => new Date().toISOString().slice(0, 10);
 
   const payslips = useMemo(
-    () => generatePayslipsForGrade(state.profile.gradeCode ?? 11),
-    [state.profile.gradeCode]
+    () =>
+      generatePayslipsForGrade(
+        state.profile.gradeCode ?? 11,
+        state.profile.natureOfWorkAllowance ?? 60
+      ),
+    [state.profile.gradeCode, state.profile.natureOfWorkAllowance]
   );
+
+  const setNatureOfWorkAllowance = useCallback((amount: number) => {
+    setState((prev) => ({
+      ...prev,
+      profile: {
+        ...prev.profile,
+        natureOfWorkAllowance: amount,
+      },
+    }));
+  }, []);
 
   const changeSalaryGrade = useCallback(
     (gradeCode: number) => {
@@ -878,6 +893,7 @@ export const MawridProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         updatePreferences,
         toggleFavorite,
         changeSalaryGrade,
+        setNatureOfWorkAllowance,
         updateBasicDetails,
         upsertPhone,
         deletePhone,
