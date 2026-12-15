@@ -7,6 +7,12 @@
     --font-en: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
   }
 
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
   html[dir="rtl"] body {
     font-family: var(--font-ar);
   }
@@ -26,8 +32,8 @@
 
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -43,12 +49,44 @@
   background: rgba(100, 116, 139, 0.5);
 }
 
-/* Geometric Omani inspired pattern */
-.oman-pattern {
-  background-image: radial-gradient(rgba(196, 154, 69, 0.16) 1px, transparent 1px),
+/* Safe decorative pattern overlay using ::before so it NEVER overwrites background gradients */
+.mawrid-hero-bg {
+  position: relative;
+  background: linear-gradient(135deg, #102a43 0%, #1d4a6d 55%, #1e5c8e 100%);
+}
+
+.mawrid-hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(147, 197, 253, 0.16) 1px, transparent 1px),
     radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: 0 0, 12px 12px;
+}
+
+.mawrid-sidebar-bg {
+  background: linear-gradient(180deg, #102a43 0%, #163b5a 55%, #1d4a6d 100%);
+}
+
+.mawrid-card-blue {
+  position: relative;
+  background: linear-gradient(135deg, #123352 0%, #1d4a6d 60%, #2563a6 100%);
+}
+
+.mawrid-card-blue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(191, 219, 254, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Safe area padding for iOS bottom bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 /* Print Styles for Official Payslip & HR Letters */
@@ -59,9 +97,6 @@
   }
   .no-print {
     display: none !important;
-  }
-  .print-only {
-    display: block !important;
   }
   .print-card {
     box-shadow: none !important;

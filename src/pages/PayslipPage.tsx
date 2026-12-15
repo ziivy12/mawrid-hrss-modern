@@ -72,60 +72,62 @@ export const PayslipPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Header & Controls */}
-      <div className="no-print flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="no-print flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
             {isAr ? 'قسيمة الراتب وتحليلات الرواتب' : 'Payslip & Payroll Analytics'}
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
             {isAr
-              ? 'بديل تفاعلي حديث لإطار AOLDataStreaming.jsp القديم — مع طباعة PDF فورية وإخفاء للخصوصية'
-              : 'Modern interactive replacement for legacy AOLDataStreaming.jsp iframe with instant print & CSV export'}
+              ? 'كشف راتب تفاعلي بالريال العُماني مع إخفاء للخصوصية وتصدير فوري'
+              : 'Interactive OMR payslip with privacy masking, instant print & CSV export'}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
           <button
             onClick={() => updatePreferences({ hideSalaryAmounts: !masked })}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 sm:px-3.5"
           >
             {masked ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            {masked ? (isAr ? 'إظهار الأرقام' : 'Reveal') : isAr ? 'إخفاء الأرقام' : 'Mask'}
+            <span className="truncate">{masked ? (isAr ? 'إظهار' : 'Reveal') : isAr ? 'إخفاء' : 'Mask'}</span>
           </button>
           <button
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 sm:px-3.5"
           >
-            <Download className="h-4 w-4 text-teal-600" />
-            {isAr ? 'تصدير CSV' : 'Export CSV'}
+            <Download className="h-4 w-4 text-[#1D4A6D] dark:text-sky-400" />
+            <span>CSV</span>
           </button>
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-teal-800"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1D4A6D] px-3 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#153A57] sm:px-4"
           >
             <Printer className="h-4 w-4" />
-            {isAr ? 'طباعة / حفظ PDF' : 'Print / Save PDF'}
+            <span>{isAr ? 'طباعة' : 'Print'}</span>
           </button>
         </div>
       </div>
 
       {/* Period Selector Bar */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-3">
-          <Calendar className="h-5 w-5 text-teal-600" />
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
-            {isAr ? 'اختر فترة الراتب (Choose Payslip):' : 'Choose Payslip Period:'}
-          </label>
+      <div className="no-print flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <div className="flex items-center gap-2">
+            <Calendar className="h-4 w-4 text-[#1D4A6D] dark:text-sky-400" />
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              {isAr ? 'اختر شهر الراتب:' : 'Select Pay Period:'}
+            </label>
+          </div>
           <select
             value={selectedId}
             onChange={(e) => setSelectedId(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-[#1D4A6D] dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:w-auto"
           >
             {payslips.map((p) => (
               <option key={p.id} value={p.id}>
-                {isAr ? `${p.monthAr} (${p.periodLabel})` : `${p.monthEn} (${p.periodLabel})`}
+                {isAr ? `${p.monthAr} — ${p.payDate}` : `${p.monthEn} — ${p.payDate}`}
               </option>
             ))}
           </select>
@@ -133,7 +135,7 @@ export const PayslipPage: React.FC = () => {
 
         {previous && !masked && (
           <div
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+            className={`inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1 text-xs font-semibold sm:self-auto ${
               netDelta >= 0
                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
                 : 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
@@ -145,8 +147,7 @@ export const PayslipPage: React.FC = () => {
               <TrendingDown className="h-3.5 w-3.5" />
             )}
             <span>
-              {isAr ? 'مقارنة بالشهر السابق:' : 'vs. previous month:'}{' '}
-              {netDelta >= 0 ? '+' : ''}
+              {isAr ? 'عن الشهر السابق:' : 'vs. prev:'} {netDelta >= 0 ? '+' : ''}
               {netDelta.toFixed(3)} {isAr ? 'ر.ع' : 'OMR'}
             </span>
           </div>
@@ -154,29 +155,24 @@ export const PayslipPage: React.FC = () => {
       </div>
 
       {/* Printable Official-Style Payslip Card */}
-      <div className="print-card relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        {/* Watermark */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.03] dark:opacity-[0.04]">
-          <span className="-rotate-12 text-7xl font-black tracking-widest">MAWRID DEMO</span>
-        </div>
-
-        {/* Payslip Header */}
-        <div className="border-b border-slate-200 bg-gradient-to-r from-[#083D39] to-[#0E6962] p-6 text-white dark:border-slate-800">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="print-card relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:rounded-3xl">
+        {/* Payslip Header — Mawrid Royal Blue */}
+        <div className="mawrid-hero-bg p-5 text-white sm:p-6">
+          <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <p className="text-xs font-medium text-amber-300">
+              <p className="text-xs font-medium text-sky-200">
                 {isAr ? 'سلطنة عُمان — وزارة العمل (نموذج تجريبي)' : 'Sultanate of Oman — Ministry of Labour (Demo)'}
               </p>
-              <h2 className="mt-1 text-xl font-extrabold">
+              <h2 className="mt-1 text-lg font-extrabold sm:text-xl">
                 {isAr ? `قسيمة راتب شهر ${current.monthAr}` : `Salary Payslip — ${current.monthEn}`}
               </h2>
-              <p className="mt-0.5 font-mono text-xs text-teal-100/80">{current.periodLabel}</p>
+              <p className="mt-0.5 font-mono text-xs text-blue-100/80">{current.periodLabel}</p>
             </div>
-            <div className="rounded-2xl bg-white/10 px-5 py-3 text-end backdrop-blur-xs">
-              <p className="text-[11px] text-teal-100/85">
-                {isAr ? 'صافي الراتب المحوّل (Net Pay)' : 'Net Pay Disbursed'}
+            <div className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-xs sm:text-end">
+              <p className="text-[11px] text-blue-100/85">
+                {isAr ? 'صافي الراتب المحوّل' : 'Net Pay Disbursed'}
               </p>
-              <p className="mt-0.5 text-2xl font-extrabold text-amber-300">
+              <p className="mt-0.5 text-xl font-extrabold text-white sm:text-2xl">
                 {formatOMR(current.netPay, lang, masked)}
               </p>
             </div>
@@ -184,7 +180,7 @@ export const PayslipPage: React.FC = () => {
         </div>
 
         {/* Employee Metadata Bar */}
-        <div className="grid grid-cols-1 gap-4 border-b border-slate-100 bg-slate-50/70 px-6 py-4 text-xs dark:border-slate-800 dark:bg-slate-800/40 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 border-b border-slate-100 bg-slate-50/70 px-5 py-4 text-xs dark:border-slate-800 dark:bg-slate-800/40 sm:grid-cols-4 sm:px-6">
           <div>
             <span className="text-slate-400">{isAr ? 'اسم الموظف' : 'Employee Name'}</span>
             <p className="mt-0.5 font-bold text-slate-900 dark:text-white">
@@ -212,25 +208,25 @@ export const PayslipPage: React.FC = () => {
         {/* Earnings & Deductions Split */}
         <div className="grid grid-cols-1 divide-y divide-slate-100 dark:divide-slate-800 lg:grid-cols-2 lg:divide-x lg:divide-y-0 rtl:lg:divide-x-reverse">
           {/* Earnings */}
-          <div className="p-6">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
-                {isAr ? 'المستحقات والبدلات (Earnings)' : 'Earnings & Allowances'}
+          <div className="p-5 sm:p-6">
+            <div className="mb-3.5 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-[#1D4A6D] dark:text-sky-400">
+                {isAr ? 'المستحقات والبدلات' : 'Earnings & Allowances'}
               </h3>
-              <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="font-mono text-xs font-bold text-[#1D4A6D] dark:text-sky-400">
                 {formatOMR(current.grossPay, lang, masked)}
               </span>
             </div>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {current.earnings.map((item) => (
                 <li
                   key={item.code}
-                  className="flex items-center justify-between rounded-xl bg-slate-50/80 px-3.5 py-2.5 text-sm dark:bg-slate-800/50"
+                  className="flex items-center justify-between gap-2 rounded-xl bg-slate-50/80 px-3.5 py-2.5 text-xs dark:bg-slate-800/50 sm:text-sm"
                 >
                   <span className="text-slate-700 dark:text-slate-200">
                     {isAr ? item.labelAr : item.labelEn}
                   </span>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-white">
+                  <span className="shrink-0 font-mono font-semibold text-slate-900 dark:text-white">
                     {formatOMR(item.amount, lang, masked)}
                   </span>
                 </li>
@@ -239,26 +235,26 @@ export const PayslipPage: React.FC = () => {
           </div>
 
           {/* Deductions & Net Summary */}
-          <div className="flex flex-col justify-between p-6">
+          <div className="flex flex-col justify-between p-5 sm:p-6">
             <div>
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-3.5 flex items-center justify-between">
                 <h3 className="text-sm font-bold text-rose-700 dark:text-rose-400">
-                  {isAr ? 'الاستقطاعات (Deductions)' : 'Deductions'}
+                  {isAr ? 'الاستقطاعات' : 'Deductions'}
                 </h3>
                 <span className="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">
                   - {formatOMR(current.totalDeductions, lang, masked)}
                 </span>
               </div>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {current.deductions.map((item) => (
                   <li
                     key={item.code}
-                    className="flex items-center justify-between rounded-xl bg-rose-50/40 px-3.5 py-2.5 text-sm dark:bg-rose-500/10"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-rose-50/40 px-3.5 py-2.5 text-xs dark:bg-rose-500/10 sm:text-sm"
                   >
                     <span className="text-slate-700 dark:text-slate-200">
                       {isAr ? item.labelAr : item.labelEn}
                     </span>
-                    <span className="font-mono font-semibold text-rose-700 dark:text-rose-300">
+                    <span className="shrink-0 font-mono font-semibold text-rose-700 dark:text-rose-300">
                       - {formatOMR(item.amount, lang, masked)}
                     </span>
                   </li>
@@ -266,7 +262,7 @@ export const PayslipPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="mt-6 space-y-2 rounded-2xl border border-teal-200 bg-teal-50/60 p-4 dark:border-teal-800/60 dark:bg-teal-900/20">
+            <div className="mt-5 space-y-2 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 dark:border-sky-800/60 dark:bg-sky-900/20">
               <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
                 <span>{isAr ? 'إجمالي المستحقات' : 'Gross Earnings'}</span>
                 <span className="font-mono font-semibold">{formatOMR(current.grossPay, lang, masked)}</span>
@@ -277,9 +273,9 @@ export const PayslipPage: React.FC = () => {
                   - {formatOMR(current.totalDeductions, lang, masked)}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-t border-teal-200/80 pt-2 text-base font-extrabold text-teal-900 dark:border-teal-800 dark:text-teal-200">
+              <div className="flex items-center justify-between border-t border-blue-200/80 pt-2 text-sm font-extrabold text-[#102A43] dark:border-sky-800 dark:text-sky-200 sm:text-base">
                 <span className="flex items-center gap-1.5">
-                  <Wallet className="h-4 w-4" />
+                  <Wallet className="h-4 w-4 text-[#1D4A6D] dark:text-sky-400" />
                   {isAr ? 'صافي الراتب المستلم' : 'Net Pay'}
                 </span>
                 <span className="font-mono">{formatOMR(current.netPay, lang, masked)}</span>
@@ -289,26 +285,26 @@ export const PayslipPage: React.FC = () => {
         </div>
 
         {/* Bank Transfer Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-6 py-3.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-5 py-3.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-300 sm:px-6">
           <div className="flex items-center gap-2">
-            <Building className="h-4 w-4 text-teal-600" />
+            <Building className="h-4 w-4 shrink-0 text-[#1D4A6D] dark:text-sky-400" />
             <span>{isAr ? current.paymentMethodAr : current.paymentMethodEn}</span>
           </div>
           <span className="text-[11px] text-slate-400">
-            {isAr ? 'نموذج تطويري تجريبي — لا يُعد مستنداً رسمياً' : 'Synthetic Development Demo — Non-Official Document'}
+            {isAr ? 'نموذج تطويري تجريبي' : 'Synthetic Development Demo'}
           </span>
         </div>
       </div>
 
       {/* Annual Chart */}
-      <div className="no-print rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="mb-1 text-base font-bold text-slate-900 dark:text-white">
-          {isAr ? 'ملخص الرواتب السنوي (12 شهراً)' : '12-Month Earnings vs. Net Pay Comparison'}
+      <div className="no-print rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <h3 className="mb-1 text-sm font-bold text-slate-900 dark:text-white sm:text-base">
+          {isAr ? 'ملخص الرواتب السنوي (12 شهراً)' : '12-Month Earnings vs. Net Pay'}
         </h3>
         <p className="mb-4 text-xs text-slate-500">
-          {isAr ? 'تحليل بصري لمتابعة العلاوة الدورية والمكافآت والاستقطاعات' : 'Visual tracking of increments, allowances, and deductions'}
+          {isAr ? 'تحليل بصري لمتابعة العلاوة الدورية والمكافآت' : 'Visual tracking of increments & allowances'}
         </p>
-        <div className="h-64 w-full" dir="ltr">
+        <div className="h-60 w-full" dir="ltr">
           {masked ? (
             <div className="flex h-full items-center justify-center rounded-xl bg-slate-50 text-xs text-slate-500 dark:bg-slate-800/50">
               {isAr ? 'أظهر المبالغ لعرض الرسم البياني السنوي' : 'Unmask amounts to view annual chart'}
@@ -316,23 +312,21 @@ export const PayslipPage: React.FC = () => {
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={annualChart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.4} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.45} />
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip
-                  formatter={(v: unknown) => formatOMR(Number(v), lang, false)}
-                />
+                <YAxis tick={{ fontSize: 11 }} width={42} />
+                <Tooltip formatter={(v: unknown) => formatOMR(Number(v), lang, false)} />
                 <Legend />
                 <Bar
                   dataKey="gross"
                   name={isAr ? 'إجمالي الراتب' : 'Gross Pay'}
-                  fill="#94a3b8"
+                  fill="#93C5FD"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="net"
                   name={isAr ? 'صافي الراتب' : 'Net Pay'}
-                  fill="#0F766E"
+                  fill="#1D4A6D"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>

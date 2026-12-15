@@ -120,7 +120,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ open, onClose }) =
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 p-4 pt-16 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 p-3 pt-14 backdrop-blur-xs sm:p-4 sm:pt-16"
       onClick={handleClose}
     >
       <div
@@ -128,27 +128,27 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ open, onClose }) =
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
-          <Search className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+          <Search className="h-5 w-5 shrink-0 text-[#1D4A6D] dark:text-sky-400" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               isAr
-                ? 'ابحث عن خدمة، نوع إجازة، رقم معاملة، أو دليل استخدام...'
+                ? 'ابحث عن خدمة، نوع إجازة، رقم معاملة، أو دليل...'
                 : 'Search modules, leave types, transaction refs, or guides...'
             }
-            className="flex-1 bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none dark:text-white"
+            className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none dark:text-white"
           />
           <button
             onClick={handleClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-2">
+        <div className="max-h-[62vh] overflow-y-auto p-2">
           {results.length === 0 ? (
             <div className="py-12 text-center text-sm text-slate-500">
               {isAr ? 'لا توجد نتائج مطابقة' : 'No matching items found'}
@@ -164,9 +164,9 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ open, onClose }) =
                         setActivePage(item.page);
                         handleClose();
                       }}
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition hover:bg-teal-50/70 dark:hover:bg-teal-900/25"
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition hover:bg-blue-50/80 dark:hover:bg-blue-900/25"
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-teal-700 dark:bg-slate-800 dark:text-teal-400">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#1D4A6D] dark:bg-slate-800 dark:text-sky-400">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -174,7 +174,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ open, onClose }) =
                           <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                             {item.title}
                           </span>
-                          <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                             {item.kind}
                           </span>
                         </div>
@@ -198,8 +198,8 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ open, onClose }) =
         <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-4 py-2 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
           <span>
             {isAr
-              ? 'بديل مطور لـ Enterprise Search في النظام القديم'
-              : 'Modern replacement for legacy Oracle Enterprise Search'}
+              ? 'بحث شامل وفوري عبر جميع خدمات مورد'
+              : 'Instant unified search across all Mawrid services'}
           </span>
           <span className="font-mono">ESC</span>
         </div>

@@ -34,7 +34,6 @@ export const AbsencePage: React.FC = () => {
   const [createOpen, setCreateOpen] = useState(false);
   const [detailRecord, setDetailRecord] = useState<AbsenceRecord | null>(null);
 
-  // Create Form State
   const [newType, setNewType] = useState('ANNUAL');
   const [startDate, setStartDate] = useState('2027-02-07');
   const [endDate, setEndDate] = useState('2027-02-11');
@@ -94,78 +93,78 @@ export const AbsencePage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
             {isAr ? 'إدارة الإجازات وأرصدة الاستحقاق' : 'Absence Management'}
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
             {isAr
-              ? 'تدعم جميع أنواع الإجازات الـ 19 الرسمية في نظام مورد مع حساب تلقائي للأيام والتحقق من الرصيد'
-              : 'Supports all 19 official Oman Mawrid leave types with live day calculation and entitlement checks'}
+              ? 'جميع أنواع الإجازات الـ 19 الرسمية مع حساب تلقائي للأيام والتحقق من الرصيد'
+              : 'All 19 official Oman Mawrid leave types with live day calculation & balance checks'}
           </p>
         </div>
 
         <button
           onClick={() => setCreateOpen(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D4A6D] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#153A57] sm:w-auto sm:py-2.5"
         >
           <CalendarPlus className="h-4 w-4" />
-          <span>{isAr ? 'تقديم طلب إجازة (Create Absence)' : 'Create Absence'}</span>
+          <span>{isAr ? 'تقديم طلب إجازة جديد' : 'Create Absence'}</span>
         </button>
       </div>
 
-      {/* Sub-tabs matching Mawrid (Absence Summary | Entitlement Balances) */}
-      <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800">
+      {/* Clean Segmented Tabs — Zero Broken Line Wrapping on Mobile */}
+      <div className="grid grid-cols-2 rounded-2xl bg-slate-200/75 p-1 dark:bg-slate-800/80 sm:inline-grid sm:w-auto">
         <button
           onClick={() => setTab('summary')}
-          className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold transition ${
+          className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:px-5 sm:text-sm ${
             tab === 'summary'
-              ? 'border-teal-700 text-teal-800 dark:border-teal-400 dark:text-teal-300'
-              : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+              ? 'bg-white text-[#1D4A6D] shadow-xs dark:bg-slate-900 dark:text-sky-300'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
           }`}
         >
-          <CalendarDays className="h-4 w-4" />
-          {isAr ? 'ملخص الإجازات (Absence Summary)' : 'Absence Summary'}
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">
+          <CalendarDays className="h-4 w-4 shrink-0" />
+          <span>{isAr ? 'ملخص الإجازات' : 'Absence Summary'}</span>
+          <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-[#1D4A6D] dark:bg-sky-500/20 dark:text-sky-300">
             {absences.length}
           </span>
         </button>
         <button
           onClick={() => setTab('balances')}
-          className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold transition ${
+          className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition sm:px-5 sm:text-sm ${
             tab === 'balances'
-              ? 'border-teal-700 text-teal-800 dark:border-teal-400 dark:text-teal-300'
-              : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+              ? 'bg-white text-[#1D4A6D] shadow-xs dark:bg-slate-900 dark:text-sky-300'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
           }`}
         >
-          <Layers className="h-4 w-4" />
-          {isAr ? 'أرصدة الاستحقاق (Entitlement Balances)' : 'Entitlement Balances'}
+          <Layers className="h-4 w-4 shrink-0" />
+          <span>{isAr ? 'أرصدة الاستحقاق' : 'Entitlement Balances'}</span>
         </button>
       </div>
 
       {tab === 'summary' ? (
         <>
           {/* Filter Bar */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-              <div className="relative md:col-span-4">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-4">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12">
+              <div className="relative sm:col-span-2 lg:col-span-4">
                 <Search className="pointer-events-none absolute top-2.5 h-4 w-4 text-slate-400 ltr:left-3 rtl:right-3" />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={isAr ? 'ابحث في الإجازات والملاحظات...' : 'Search leaves or notes...'}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs outline-none focus:border-teal-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 ltr:pl-9 ltr:pr-3 rtl:pl-3 rtl:pr-9"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs outline-none focus:border-[#1D4A6D] focus:bg-white dark:border-slate-700 dark:bg-slate-800 ltr:pl-9 ltr:pr-3 rtl:pl-3 rtl:pr-9"
                 />
               </div>
 
-              <div className="md:col-span-3">
+              <div className="lg:col-span-3">
                 <select
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-[#1D4A6D] dark:border-slate-700 dark:bg-slate-800"
                 >
                   <option value="">{isAr ? 'كل أنواع الإجازات (19)' : 'All Leave Types (19)'}</option>
                   {OMAN_LEAVE_TYPES.map((lt) => (
@@ -176,34 +175,32 @@ export const AbsencePage: React.FC = () => {
                 </select>
               </div>
 
-              <div className="md:col-span-2">
+              <div className="grid grid-cols-2 gap-2.5 sm:col-span-1 lg:col-span-4">
                 <select
                   value={approvalFilter}
                   onChange={(e) => setApprovalFilter(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs outline-none focus:border-[#1D4A6D] dark:border-slate-700 dark:bg-slate-800"
                 >
-                  <option value="">{isAr ? 'حالة الموافقة' : 'Approval Status'}</option>
+                  <option value="">{isAr ? 'الاعتماد' : 'Approval'}</option>
                   {approvalStatuses.map((s) => (
                     <option key={s} value={s}>
                       {s}
                     </option>
                   ))}
                 </select>
-              </div>
 
-              <div className="md:col-span-2">
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs outline-none focus:border-[#1D4A6D] dark:border-slate-700 dark:bg-slate-800"
                 >
-                  <option value="">{isAr ? 'حالة الإجازة' : 'Absence Status'}</option>
+                  <option value="">{isAr ? 'الحالة' : 'Status'}</option>
                   <option value="Confirmed">{isAr ? 'مؤكدة' : 'Confirmed'}</option>
                   <option value="Planned">{isAr ? 'مخططة' : 'Planned'}</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end md:col-span-1">
+              <div className="flex items-center justify-end lg:col-span-1">
                 <button
                   onClick={() => {
                     setSearch('');
@@ -212,16 +209,103 @@ export const AbsencePage: React.FC = () => {
                     setStatusFilter('');
                   }}
                   title={isAr ? 'مسح الفلاتر' : 'Clear'}
-                  className="inline-flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
+                  <span className="lg:hidden">{isAr ? 'إعادة ضبط' : 'Reset'}</span>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Responsive Table */}
-          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          {/* Mobile Card List (md:hidden) — Native App Experience */}
+          <div className="space-y-3 md:hidden">
+            {filteredAbsences.length === 0 ? (
+              <div className="rounded-2xl border border-slate-200 bg-white py-10 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+                <Filter className="mx-auto mb-2 h-6 w-6 text-slate-300" />
+                {isAr ? 'لا توجد إجازات مطابقة' : 'No matching absences'}
+              </div>
+            ) : (
+              filteredAbsences.map((row) => {
+                const def = OMAN_LEAVE_TYPES.find((l) => l.code === row.typeCode);
+                return (
+                  <div
+                    key={row.id}
+                    className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                          {isAr ? def?.nameAr : def?.nameEn}
+                        </p>
+                        <p className="text-[11px] text-slate-500">
+                          {isAr ? def?.categoryAr : def?.categoryEn}
+                        </p>
+                      </div>
+                      <StatusBadge status={row.approvalStatus} lang={lang} />
+                    </div>
+
+                    <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-2.5 text-xs dark:bg-slate-800/60">
+                      <div>
+                        <span className="block text-[10px] text-slate-400">
+                          {isAr ? 'الفترة' : 'Period'}
+                        </span>
+                        <span className="font-mono text-[11px] font-bold">
+                          {row.startDate} → {row.endDate}
+                        </span>
+                      </div>
+                      <div className="text-end">
+                        <span className="block text-[10px] text-slate-400">
+                          {isAr ? 'المدة' : 'Duration'}
+                        </span>
+                        <span className="font-bold text-[#1D4A6D] dark:text-sky-300">
+                          {row.days} {isAr ? 'أيام' : 'd'} ({row.hours} {isAr ? 'س' : 'h'})
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                      <div className="flex items-center gap-2">
+                        <StatusBadge status={row.absenceStatus} lang={lang} />
+                        {row.supportingDocument && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-bold text-[#1D4A6D] dark:bg-sky-500/15 dark:text-sky-300">
+                            <Paperclip className="h-3 w-3" /> PDF
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <button
+                          onClick={() => setDetailRecord(row)}
+                          className="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        >
+                          {isAr ? 'تفاصيل' : 'View'}
+                        </button>
+                        {row.approvalStatus === 'Saved For Later' && (
+                          <button
+                            onClick={() => confirmAbsence(row.id)}
+                            className="rounded-lg bg-emerald-50 p-1.5 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                          >
+                            <CheckCircle2 className="h-4 w-4" />
+                          </button>
+                        )}
+                        {row.approvalStatus !== 'Approved' && (
+                          <button
+                            onClick={() => deleteAbsence(row.id)}
+                            className="rounded-lg bg-rose-50 p-1.5 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Desktop Table (hidden md:block) */}
+          <div className="hidden overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900 md:block">
             <div className="overflow-x-auto">
               <table className="w-full text-start text-sm">
                 <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
@@ -249,7 +333,7 @@ export const AbsencePage: React.FC = () => {
                       return (
                         <tr
                           key={row.id}
-                          className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                          className="transition hover:bg-blue-50/40 dark:hover:bg-slate-800/40"
                         >
                           <td className="px-4 py-3.5">
                             <p className="font-bold text-slate-900 dark:text-white">
@@ -279,7 +363,7 @@ export const AbsencePage: React.FC = () => {
                           </td>
                           <td className="px-4 py-3.5">
                             {row.supportingDocument ? (
-                              <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-mono text-[11px] text-teal-700 dark:bg-slate-800 dark:text-teal-300">
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-1 font-mono text-[11px] font-semibold text-[#1D4A6D] dark:bg-slate-800 dark:text-sky-300">
                                 <Paperclip className="h-3 w-3" />
                                 PDF
                               </span>
@@ -292,7 +376,7 @@ export const AbsencePage: React.FC = () => {
                               <button
                                 onClick={() => setDetailRecord(row)}
                                 title={isAr ? 'التفاصيل' : 'Details'}
-                                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-teal-700 dark:hover:bg-slate-800"
+                                className="rounded-lg p-1.5 text-slate-500 hover:bg-blue-50 hover:text-[#1D4A6D] dark:hover:bg-slate-800"
                               >
                                 <Eye className="h-4 w-4" />
                               </button>
@@ -327,26 +411,26 @@ export const AbsencePage: React.FC = () => {
         </>
       ) : (
         /* Entitlement Balances Tab */
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {balances.map((bal) => {
             const totalPool = bal.accruedDays + bal.carryOverDays;
             const pct = totalPool > 0 ? Math.round((bal.remainingDays / totalPool) * 100) : 0;
             return (
               <div
                 key={bal.id}
-                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white sm:text-base">
                       {isAr ? bal.planNameAr : bal.planNameEn}
                     </h3>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {isAr ? `الرصيد حتى تاريخ ${bal.asOfDate}` : `Balance as of ${bal.asOfDate}`}
                     </p>
                   </div>
-                  <div className="text-end">
-                    <span className="text-3xl font-extrabold text-teal-700 dark:text-teal-400">
+                  <div className="shrink-0 text-end">
+                    <span className="text-3xl font-extrabold text-[#1D4A6D] dark:text-sky-400">
                       {bal.remainingDays}
                     </span>
                     <span className="block text-[11px] text-slate-400">
@@ -357,7 +441,7 @@ export const AbsencePage: React.FC = () => {
 
                 <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-teal-600 to-emerald-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#1D4A6D] to-sky-500"
                     style={{ width: `${Math.min(100, pct)}%` }}
                   />
                 </div>
@@ -371,7 +455,7 @@ export const AbsencePage: React.FC = () => {
                   </div>
                   <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
                     <span className="block text-[10px] text-slate-400">
-                      {isAr ? 'المرحّل' : 'Carryover'}
+                      {isAr ? 'المرحّل' : 'Carry'}
                     </span>
                     <span className="font-bold">{bal.carryOverDays}</span>
                   </div>
@@ -396,9 +480,9 @@ export const AbsencePage: React.FC = () => {
 
       {/* Create Absence Modal */}
       {createOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-            <div className="mb-5 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-xs sm:items-center sm:p-4">
+          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:rounded-3xl sm:p-6">
+            <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                   {isAr ? 'تقديم طلب إجازة جديدة' : 'Create New Absence Request'}
@@ -418,7 +502,7 @@ export const AbsencePage: React.FC = () => {
             <div className="space-y-4">
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
-                  {isAr ? 'نوع الإجازة (Absence Type)' : 'Absence Type'}
+                  {isAr ? 'نوع الإجازة' : 'Absence Type'}
                 </label>
                 <select
                   value={newType}
@@ -427,15 +511,14 @@ export const AbsencePage: React.FC = () => {
                 >
                   {OMAN_LEAVE_TYPES.map((lt) => (
                     <option key={lt.code} value={lt.code}>
-                      {isAr ? `${lt.nameAr} — ${lt.nameEn}` : `${lt.nameEn} (${lt.nameAr})`}
+                      {isAr ? lt.nameAr : lt.nameEn}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* Dynamic Policy Hint Box */}
-              <div className="flex items-start gap-2.5 rounded-2xl border border-teal-200 bg-teal-50/60 p-3.5 text-xs text-teal-900 dark:border-teal-800/60 dark:bg-teal-900/20 dark:text-teal-200">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />
+              <div className="flex items-start gap-2.5 rounded-2xl border border-blue-200 bg-blue-50/70 p-3.5 text-xs text-blue-950 dark:border-sky-800/60 dark:bg-sky-900/20 dark:text-sky-200">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4A6D] dark:text-sky-400" />
                 <div className="space-y-1">
                   <p className="font-semibold">
                     {isAr ? selectedLeaveDef.ruleHintAr : selectedLeaveDef.ruleHintEn}
@@ -450,7 +533,7 @@ export const AbsencePage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
                   <label className="mb-1 block text-xs font-bold">
                     {isAr ? 'تاريخ البداية' : 'Start Date'}
@@ -473,11 +556,11 @@ export const AbsencePage: React.FC = () => {
                     className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
                   />
                 </div>
-                <div className="flex flex-col justify-center rounded-xl bg-slate-100 px-4 py-2 text-center dark:bg-slate-800">
+                <div className="flex flex-col justify-center rounded-xl bg-blue-50/70 px-4 py-2 text-center dark:bg-slate-800">
                   <span className="text-[11px] text-slate-500">
-                    {isAr ? 'المدة المحسوبة تلقائياً' : 'Auto-Calculated'}
+                    {isAr ? 'المدة المحسوبة' : 'Duration'}
                   </span>
-                  <span className="text-lg font-extrabold text-teal-700 dark:text-teal-400">
+                  <span className="text-base font-extrabold text-[#1D4A6D] dark:text-sky-400">
                     {calculatedDays} {isAr ? 'أيام' : 'days'} ({calculatedDays * 7}{' '}
                     {isAr ? 'ساعة' : 'h'})
                   </span>
@@ -486,7 +569,7 @@ export const AbsencePage: React.FC = () => {
 
               <div>
                 <label className="mb-1 block text-xs font-bold">
-                  {isAr ? 'الموظف القائم بالأعمال أثناء الإجازة' : 'Acting / Substitute Employee'}
+                  {isAr ? 'الموظف القائم بالأعمال' : 'Acting / Substitute Employee'}
                 </label>
                 <input
                   value={actingEmployee}
@@ -497,19 +580,19 @@ export const AbsencePage: React.FC = () => {
 
               <div>
                 <label className="mb-1 block text-xs font-bold">
-                  {isAr ? 'المستندات الداعمة (محاكاة رفع ملف)' : 'Supporting Documents (Demo Upload)'}
+                  {isAr ? 'المستندات الداعمة (تجريبي)' : 'Supporting Documents (Demo)'}
                   {selectedLeaveDef.requiresDocument && (
                     <span className="ms-1 text-rose-600">*</span>
                   )}
                 </label>
-                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs font-semibold text-slate-600 transition hover:border-teal-500 hover:bg-teal-50/40 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
-                  <Upload className="h-4 w-4 text-teal-600" />
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center text-xs font-semibold text-slate-600 transition hover:border-[#1D4A6D] hover:bg-blue-50/40 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
+                  <Upload className="h-4 w-4 shrink-0 text-[#1D4A6D] dark:text-sky-400" />
                   <span>
                     {docName
                       ? `${isAr ? 'تم إرفاق:' : 'Attached:'} ${docName}`
                       : isAr
-                        ? 'اضغط لاختيار ملف PDF أو صورة (تجريبي — لا يُرفع لأي خادم)'
-                        : 'Click to attach PDF or image (client-side demo only)'}
+                        ? 'اضغط لاختيار ملف PDF أو صورة (محاكاة محلية)'
+                        : 'Click to attach PDF or image (local demo only)'}
                   </span>
                   <input
                     type="file"
@@ -527,12 +610,12 @@ export const AbsencePage: React.FC = () => {
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder={isAr ? 'اختياري...' : 'Optional comments for your manager...'}
+                  placeholder={isAr ? 'اختياري...' : 'Optional comments...'}
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 dark:border-slate-800 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={() => setCreateOpen(false)}
@@ -544,15 +627,15 @@ export const AbsencePage: React.FC = () => {
                   type="button"
                   disabled={calculatedDays <= 0}
                   onClick={() => handleCreate(true)}
-                  className="rounded-xl border border-teal-600/40 bg-teal-50 px-4 py-2.5 text-xs font-bold text-teal-800 hover:bg-teal-100 disabled:opacity-40 dark:bg-teal-900/30 dark:text-teal-300"
+                  className="rounded-xl border border-[#1D4A6D]/30 bg-blue-50 px-4 py-2.5 text-xs font-bold text-[#1D4A6D] hover:bg-blue-100 disabled:opacity-40 dark:bg-sky-900/30 dark:text-sky-300"
                 >
-                  {isAr ? 'حفظ كمسودة (Saved For Later)' : 'Save For Later'}
+                  {isAr ? 'حفظ كمسودة' : 'Save Draft'}
                 </button>
                 <button
                   type="button"
                   disabled={calculatedDays <= 0}
                   onClick={() => handleCreate(false)}
-                  className="rounded-xl bg-teal-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-teal-800 disabled:opacity-40"
+                  className="rounded-xl bg-[#1D4A6D] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#153A57] disabled:opacity-40"
                 >
                   {isAr ? 'تقديم الطلب للاعتماد' : 'Submit For Approval'}
                 </button>
@@ -622,7 +705,7 @@ export const AbsencePage: React.FC = () => {
               <StatusBadge status={detailRecord.approvalStatus} lang={lang} />
               <button
                 onClick={() => setDetailRecord(null)}
-                className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white dark:bg-white dark:text-slate-900"
+                className="rounded-xl bg-[#1D4A6D] px-4 py-2 text-xs font-semibold text-white"
               >
                 {isAr ? 'إغلاق' : 'Close'}
               </button>

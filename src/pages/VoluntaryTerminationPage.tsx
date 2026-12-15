@@ -45,40 +45,37 @@ export const VoluntaryTerminationPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-          {isAr ? 'إنهاء الخدمة الاختياري (Voluntary Termination)' : 'Voluntary Termination'}
+        <h1 className="text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
+          {isAr ? 'إنهاء الخدمة الاختياري' : 'Voluntary Termination'}
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
           {isAr
-            ? 'خدمة موجهة لاحتساب فترة الإشعار وتقديم طلب الاستقالة ومعاينة خطوات إخلاء الطرف'
-            : 'Guided notice period calculator, resignation workflow, and clearance checklist preview'}
+            ? 'حاسبة فترة الإشعار وتقديم طلب الاستقالة ومعاينة خطوات إخلاء الطرف'
+            : 'Guided notice period calculator, resignation workflow, and clearance checklist'}
         </p>
       </div>
 
-      {/* Warning Notice */}
       <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
         <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
         <div>
           <p className="font-bold">
-            {isAr
-              ? 'تنبيه مهم — بيئة تطوير تجريبية'
-              : 'Important Notice — Synthetic Development Sandbox'}
+            {isAr ? 'تنبيه — بيئة تطوير تجريبية' : 'Notice — Synthetic Development Sandbox'}
           </p>
           <p className="mt-1 leading-relaxed">
             {isAr
-              ? 'تتيح لك هذه الشاشة تجربة مسار "Voluntary Termination" الموجود في نظام مورد بشكل آمن وودود دون أي تأثير حقيقي.'
+              ? 'تتيح لك هذه الشاشة تجربة مسار إنهاء الخدمة الاختياري بشكل آمن دون أي تأثير حقيقي.'
               : 'This screen demonstrates the modernized Voluntary Termination workflow safely using mock state only.'}
           </p>
         </div>
       </div>
 
       {termination.status === 'submitted' && (
-        <div className="flex items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-            <span>
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+            <span className="text-xs sm:text-sm">
               {isAr
                 ? `تم تسجيل الطلب التجريبي بتاريخ ${termination.submittedAt} (آخر يوم عمل: ${termination.proposedLastDay})`
                 : `Demo request submitted on ${termination.submittedAt} (Last Day: ${termination.proposedLastDay})`}
@@ -101,9 +98,8 @@ export const VoluntaryTerminationPage: React.FC = () => {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Form */}
-        <div className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6 lg:col-span-7">
           <div className="flex items-center gap-2">
             <FileWarning className="h-5 w-5 text-rose-600" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -131,7 +127,7 @@ export const VoluntaryTerminationPage: React.FC = () => {
 
             <div>
               <label className="mb-1 block text-xs font-bold">
-                {isAr ? 'فترة الإشعار النظامية (أيام)' : 'Statutory Notice Period (Days)'}
+                {isAr ? 'فترة الإشعار النظامية' : 'Statutory Notice Period'}
               </label>
               <select
                 value={noticeDays}
@@ -165,7 +161,7 @@ export const VoluntaryTerminationPage: React.FC = () => {
 
           <div>
             <label className="mb-1 block text-xs font-bold">
-              {isAr ? 'خطة تسليم المهام والملاحظات' : 'Handover Plan & Exit Comments'}
+              {isAr ? 'خطة تسليم المهام والملاحظات' : 'Handover Plan & Comments'}
             </label>
             <textarea
               rows={3}
@@ -194,7 +190,7 @@ export const VoluntaryTerminationPage: React.FC = () => {
             </span>
           </label>
 
-          <div className="flex flex-wrap justify-end gap-2.5">
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <button
               type="button"
               onClick={() =>
@@ -229,10 +225,9 @@ export const VoluntaryTerminationPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Service Summary + Clearance Checklist */}
         <div className="space-y-5 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-3 flex items-center gap-2 text-teal-700 dark:text-teal-400">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+            <div className="mb-3 flex items-center gap-2 text-[#1D4A6D] dark:text-sky-400">
               <CalendarCheck className="h-5 w-5" />
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 {isAr ? 'ملخص الخدمة الحالية' : 'Current Service Summary'}
@@ -245,7 +240,7 @@ export const VoluntaryTerminationPage: React.FC = () => {
               </div>
               <div className="flex justify-between rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
                 <dt className="text-slate-500">{isAr ? 'مدة الخدمة التقريبية' : 'Tenure'}</dt>
-                <dd className="font-bold text-teal-700 dark:text-teal-400">
+                <dd className="font-bold text-[#1D4A6D] dark:text-sky-400">
                   {isAr ? '10 سنوات و3 أشهر' : '10 Years, 3 Months'}
                 </dd>
               </div>
@@ -256,7 +251,7 @@ export const VoluntaryTerminationPage: React.FC = () => {
             </dl>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6">
             <div className="mb-3 flex items-center gap-2">
               <ClipboardCheck className="h-5 w-5 text-amber-600" />
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">

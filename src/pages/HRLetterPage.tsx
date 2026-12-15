@@ -49,34 +49,34 @@ export const HRLetterPage: React.FC = () => {
   const currentTypeObj = LETTER_TYPES.find((t) => t.id === type) ?? LETTER_TYPES[0];
 
   return (
-    <div className="space-y-6">
-      <div className="no-print flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="no-print flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-            {isAr ? 'خطابات الموارد البشرية (Oman HR Letter)' : 'Oman HR Letter Studio'}
+          <h1 className="text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
+            {isAr ? 'خطابات الموارد البشرية' : 'Oman HR Letter Studio'}
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
             {isAr
-              ? 'إصدار ومعاينة فورية لشهادات الراتب والخبرة وخطابات البنوك والسفارات مع رمز تحقق تجريبي'
+              ? 'إصدار ومعاينة فورية لشهادات الراتب والخبرة وخطابات البنوك والسفارات'
               : 'Instant live preview and issuance for salary certificates, bank letters & embassy verification'}
           </p>
         </div>
         <button
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-teal-800"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D4A6D] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#153A57] sm:w-auto"
         >
           <Printer className="h-4 w-4" />
-          {isAr ? 'طباعة المعاينة الحالية (PDF)' : 'Print Current Letter (PDF)'}
+          {isAr ? 'طباعة المعاينة الحالية' : 'Print Current Letter'}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Form Builder */}
         <form
           onSubmit={handleGenerate}
-          className="no-print space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:col-span-5"
+          className="no-print space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6 lg:col-span-5"
         >
-          <div className="flex items-center gap-2 text-teal-700 dark:text-teal-400">
+          <div className="flex items-center gap-2 text-[#1D4A6D] dark:text-sky-400">
             <Sparkles className="h-4 w-4" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
               {isAr ? 'تخصيص الخطاب' : 'Configure Letter'}
@@ -102,7 +102,7 @@ export const HRLetterPage: React.FC = () => {
 
           <div>
             <label className="mb-1.5 block text-xs font-bold">
-              {isAr ? 'اختيار سريع للجهة الموجه إليها' : 'Quick Recipient Presets'}
+              {isAr ? 'اختيار سريع للجهة' : 'Quick Recipient Presets'}
             </label>
             <div className="flex flex-wrap gap-1.5">
               {RECIPIENT_PRESETS.map((p, i) => (
@@ -113,7 +113,7 @@ export const HRLetterPage: React.FC = () => {
                     setAddressedToAr(p.ar);
                     setAddressedToEn(p.en);
                   }}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:bg-teal-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-[#1D4A6D] hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                 >
                   {isAr ? p.ar : p.en}
                 </button>
@@ -158,7 +158,7 @@ export const HRLetterPage: React.FC = () => {
                   onClick={() => setLetterLang(l)}
                   className={`rounded-xl border py-2 text-xs font-bold transition ${
                     letterLang === l
-                      ? 'border-teal-600 bg-teal-50 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300'
+                      ? 'border-[#1D4A6D] bg-blue-50 text-[#1D4A6D] dark:border-sky-400 dark:bg-sky-900/40 dark:text-sky-300'
                       : 'border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300'
                   }`}
                 >
@@ -183,14 +183,14 @@ export const HRLetterPage: React.FC = () => {
               type="checkbox"
               checked={includeSalary}
               onChange={(e) => setIncludeSalary(e.target.checked)}
-              className="rounded border-slate-300 text-teal-600"
+              className="rounded border-slate-300 text-[#1D4A6D]"
             />
             {isAr ? 'تضمين تفاصيل الراتب والبدلات في الخطاب' : 'Include monthly salary & allowance breakdown'}
           </label>
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 py-3 text-sm font-bold text-white shadow-sm hover:bg-teal-800"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D4A6D] py-3 text-sm font-bold text-white shadow-sm hover:bg-[#153A57]"
           >
             <FileBadge2 className="h-4 w-4" />
             {isAr ? 'إصدار وحفظ الخطاب في السجل' : 'Issue & Save Letter'}
@@ -198,39 +198,39 @@ export const HRLetterPage: React.FC = () => {
         </form>
 
         {/* Live Printable Letter Preview */}
-        <div className="print-card relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 text-slate-900 shadow-sm dark:border-slate-700 lg:col-span-7">
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.045]">
-            <span className="-rotate-12 text-5xl font-black tracking-widest text-teal-900">
+        <div className="print-card relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm dark:border-slate-700 sm:rounded-3xl sm:p-7 lg:col-span-7">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.04]">
+            <span className="-rotate-12 text-4xl font-black tracking-widest text-[#1D4A6D] sm:text-5xl">
               DEMO — نموذج تجريبي
             </span>
           </div>
 
           {/* Official-style Letterhead */}
-          <div className="relative z-10 flex items-center justify-between border-b-2 border-teal-800 pb-4">
+          <div className="relative z-10 flex items-center justify-between gap-2 border-b-2 border-[#1D4A6D] pb-4">
             <div className="text-start">
-              <p className="text-xs font-bold text-teal-900">سلطنة عُمان</p>
-              <p className="text-sm font-extrabold text-slate-900">وزارة العمل — نظام مورد 2.0</p>
-              <p className="text-[11px] text-amber-700">نموذج تطويري ببيانات وهمية</p>
+              <p className="text-[11px] font-bold text-[#1D4A6D]">سلطنة عُمان</p>
+              <p className="text-xs font-extrabold text-slate-900 sm:text-sm">وزارة العمل — مورد 2.0</p>
+              <p className="text-[10px] text-blue-700">نموذج تطويري تجريبي</p>
             </div>
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-900 text-lg font-extrabold text-amber-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1D4A6D] text-base font-extrabold text-sky-200 sm:h-12 sm:w-12 sm:text-lg">
               M
             </div>
             <div className="text-end" dir="ltr">
-              <p className="text-xs font-bold text-teal-900">Sultanate of Oman</p>
-              <p className="text-sm font-extrabold text-slate-900">Ministry of Labour — Mawrid 2.0</p>
-              <p className="text-[11px] text-amber-700">Synthetic Development Demo</p>
+              <p className="text-[11px] font-bold text-[#1D4A6D]">Sultanate of Oman</p>
+              <p className="text-xs font-extrabold text-slate-900 sm:text-sm">Ministry of Labour</p>
+              <p className="text-[10px] text-blue-700">Synthetic Demo</p>
             </div>
           </div>
 
-          <div className="relative z-10 mt-4 flex items-center justify-between text-xs text-slate-500">
+          <div className="relative z-10 mt-3 flex items-center justify-between text-[11px] text-slate-500">
             <span>
               Ref: <strong className="font-mono text-slate-800">{activeRef}</strong>
             </span>
             <span>Date: 2026-12-15</span>
           </div>
 
-          <div className="relative z-10 my-5 rounded-xl bg-teal-50/70 py-2.5 text-center">
-            <h3 className="text-base font-extrabold text-teal-950">
+          <div className="relative z-10 my-4 rounded-xl bg-blue-50/80 py-2.5 text-center">
+            <h3 className="text-sm font-extrabold text-[#102A43] sm:text-base">
               {letterLang === 'ar'
                 ? currentTypeObj.ar
                 : letterLang === 'en'
@@ -239,7 +239,7 @@ export const HRLetterPage: React.FC = () => {
             </h3>
           </div>
 
-          <div className="relative z-10 space-y-4 text-sm leading-relaxed">
+          <div className="relative z-10 space-y-4 text-xs leading-relaxed sm:text-sm">
             {(letterLang === 'ar' || letterLang === 'bilingual') && (
               <div dir="rtl" className="space-y-2">
                 <p className="font-bold">
@@ -274,33 +274,33 @@ export const HRLetterPage: React.FC = () => {
                   <thead className="bg-slate-100 font-bold text-slate-700">
                     <tr>
                       <th className="px-3 py-2 text-start">
-                        {isAr ? 'البند (Component)' : 'Salary Component'}
+                        {isAr ? 'البند' : 'Salary Component'}
                       </th>
-                      <th className="px-3 py-2 text-end">{isAr ? 'المبلغ (ر.ع)' : 'Amount (OMR)'}</th>
+                      <th className="px-3 py-2 text-end">{isAr ? 'المبلغ' : 'Amount'}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {latestPay.earnings.map((e) => (
                       <tr key={e.code}>
                         <td className="px-3 py-2">
-                          {letterLang === 'en' ? e.labelEn : `${e.labelAr} / ${e.labelEn}`}
+                          {letterLang === 'en' ? e.labelEn : letterLang === 'ar' ? e.labelAr : `${e.labelAr} / ${e.labelEn}`}
                         </td>
                         <td className="px-3 py-2 text-end font-mono font-semibold">
                           {formatOMR(e.amount, lang, preferences.hideSalaryAmounts)}
                         </td>
                       </tr>
                     ))}
-                    <tr className="bg-teal-50/70 font-bold text-teal-950">
+                    <tr className="bg-blue-50/70 font-bold text-[#102A43]">
                       <td className="px-3 py-2">
-                        {isAr ? 'إجمالي الراتب الشهري (Gross)' : 'Total Gross Salary'}
+                        {isAr ? 'إجمالي الراتب الشهري' : 'Total Gross Salary'}
                       </td>
                       <td className="px-3 py-2 text-end font-mono">
                         {formatOMR(latestPay.grossPay, lang, preferences.hideSalaryAmounts)}
                       </td>
                     </tr>
-                    <tr className="bg-emerald-50/70 font-extrabold text-emerald-950">
+                    <tr className="bg-sky-50 font-extrabold text-[#1D4A6D]">
                       <td className="px-3 py-2">
-                        {isAr ? 'صافي الراتب بعد الاستقطاعات (Net)' : 'Net Monthly Salary'}
+                        {isAr ? 'صافي الراتب بعد الاستقطاعات' : 'Net Monthly Salary'}
                       </td>
                       <td className="px-3 py-2 text-end font-mono">
                         {formatOMR(latestPay.netPay, lang, preferences.hideSalaryAmounts)}
@@ -313,17 +313,16 @@ export const HRLetterPage: React.FC = () => {
           </div>
 
           {/* Digital Verification Footer */}
-          <div className="relative z-10 mt-6 flex items-center justify-between border-t border-slate-200 pt-4">
+          <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-300 bg-slate-50 text-teal-900">
-                <QrCode className="h-9 w-9" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-slate-50 text-[#1D4A6D]">
+                <QrCode className="h-8 w-8" />
               </div>
               <div className="text-[11px] text-slate-500">
                 <p className="font-bold text-slate-800">
                   {isAr ? 'ختم التحقق الرقمي (تجريبي)' : 'Digital Verification QR (Demo)'}
                 </p>
-                <p>Ref: {activeRef}</p>
-                <p className="text-amber-700">Non-official synthetic demo preview</p>
+                <p className="font-mono">{activeRef}</p>
               </div>
             </div>
             <div className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
@@ -334,15 +333,49 @@ export const HRLetterPage: React.FC = () => {
         </div>
       </div>
 
-      {/* History */}
-      <section className="no-print rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      {/* History (Cards on Mobile, Table on Desktop) */}
+      <section className="no-print rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6">
         <div className="mb-4 flex items-center gap-2">
-          <History className="h-4 w-4 text-teal-600" />
+          <History className="h-4 w-4 text-[#1D4A6D] dark:text-sky-400" />
           <h3 className="text-base font-bold text-slate-900 dark:text-white">
             {isAr ? 'سجل الخطابات الصادرة' : 'Issued HR Letters History'}
           </h3>
         </div>
-        <div className="overflow-x-auto">
+
+        {/* Mobile Cards */}
+        <div className="space-y-2.5 md:hidden">
+          {hrLetters.map((ltr) => {
+            const lt = LETTER_TYPES.find((x) => x.id === ltr.type);
+            return (
+              <button
+                key={ltr.id}
+                onClick={() => {
+                  setType(ltr.type);
+                  setAddressedToAr(ltr.addressedToAr);
+                  setAddressedToEn(ltr.addressedToEn);
+                  setLetterLang(ltr.language);
+                  setIncludeSalary(ltr.includeSalary);
+                  setActiveRef(ltr.referenceNo);
+                }}
+                className="w-full rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 text-start dark:border-slate-800 dark:bg-slate-800/40"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold text-[#1D4A6D] dark:text-sky-400">
+                    {ltr.referenceNo}
+                  </span>
+                  <StatusBadge status={ltr.status} lang={lang} />
+                </div>
+                <p className="mt-1 text-sm font-bold">{isAr ? lt?.ar : lt?.en}</p>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  {isAr ? ltr.addressedToAr : ltr.addressedToEn} • {ltr.createdAt}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-start text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
               <tr>
@@ -367,9 +400,9 @@ export const HRLetterPage: React.FC = () => {
                       setIncludeSalary(ltr.includeSalary);
                       setActiveRef(ltr.referenceNo);
                     }}
-                    className="cursor-pointer transition hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                    className="cursor-pointer transition hover:bg-blue-50/40 dark:hover:bg-slate-800/50"
                   >
-                    <td className="px-4 py-3 font-mono text-xs font-bold text-teal-700 dark:text-teal-400">
+                    <td className="px-4 py-3 font-mono text-xs font-bold text-[#1D4A6D] dark:text-sky-400">
                       {ltr.referenceNo}
                     </td>
                     <td className="px-4 py-3 font-semibold">{isAr ? lt?.ar : lt?.en}</td>

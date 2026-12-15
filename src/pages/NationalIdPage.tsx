@@ -25,76 +25,73 @@ export const NationalIdPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-          {isAr
-            ? 'تحديث تاريخ انتهاء البطاقة المدنية (Update National ID Expiry Date)'
-            : 'Update National ID Expiry Date'}
+        <h1 className="text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
+          {isAr ? 'تحديث تاريخ انتهاء البطاقة المدنية' : 'Update National ID Expiry Date'}
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
           {isAr
-            ? 'نسخة مطوّرة من خدمة XX National ID Update مع بطاقة مرئية وتنبيه استباقي قبل الانتهاء'
-            : 'Modernized XX National ID Update service with visual Civil ID preview & proactive expiry alerts'}
+            ? 'استعراض صلاحية البطاقة المدنية وتقديم طلب التحديث مع إرفاق نسخة البطاقة المجددة'
+            : 'View Civil ID validity with proactive expiry alerts and submit renewed details'}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Visual Omani Civil ID Mock Card */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Visual Omani Civil ID Mock Card — Guaranteed Rich Mawrid Blue */}
         <div className="space-y-4 lg:col-span-5">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B4F4A] via-[#0F6B64] to-[#062C29] p-6 text-white shadow-xl oman-pattern">
-            <div className="flex items-start justify-between">
+          <div className="mawrid-card-blue overflow-hidden rounded-2xl p-5 text-white shadow-xl sm:rounded-3xl sm:p-6">
+            <div className="relative z-10 flex items-start justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-                  {isAr ? 'سلطنة عُمان — البطاقة الشخصية (نموذج تجريبي)' : 'Sultanate of Oman — Civil ID (Demo)'}
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-200">
+                  {isAr ? 'سلطنة عُمان — البطاقة الشخصية (تجريبية)' : 'Sultanate of Oman — Civil ID (Demo)'}
                 </p>
-                <p className="mt-0.5 text-xs text-teal-100/80">
-                  {isAr ? 'شرطة عُمان السلطانية (بيانات وهمية)' : 'Synthetic Development Card'}
+                <p className="mt-0.5 text-xs text-blue-100/80">
+                  {isAr ? 'نموذج تطويري ببيانات وهمية' : 'Synthetic Development Card'}
                 </p>
               </div>
-              <CreditCard className="h-7 w-7 text-amber-300" />
+              <CreditCard className="h-7 w-7 shrink-0 text-sky-200" />
             </div>
 
-            <div className="mt-6 flex items-center gap-4">
-              <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-lg font-extrabold text-amber-200">
+            <div className="relative z-10 mt-6 flex items-center gap-4">
+              <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-lg font-extrabold text-white">
                 {isAr ? 'س ح' : 'SA'}
               </div>
-              <div>
-                <p className="text-base font-bold">{profile.fullNameAr}</p>
-                <p className="text-xs text-teal-100/85">{profile.fullNameEn}</p>
-                <p className="mt-1 font-mono text-sm font-bold tracking-wider text-amber-300">
+              <div className="min-w-0">
+                <p className="truncate text-base font-bold text-white">{profile.fullNameAr}</p>
+                <p className="truncate text-xs text-blue-100/85">{profile.fullNameEn}</p>
+                <p className="mt-1 font-mono text-sm font-bold tracking-wider text-sky-200">
                   {profile.nationalId}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-3 gap-2 border-t border-white/15 pt-4 text-xs">
+            <div className="relative z-10 mt-6 grid grid-cols-3 gap-2 border-t border-white/15 pt-4 text-xs">
               <div>
-                <span className="block text-[10px] text-teal-200/70">
+                <span className="block text-[10px] text-blue-200/80">
                   {isAr ? 'تاريخ الإصدار' : 'Issue Date'}
                 </span>
-                <span className="font-mono font-semibold">{profile.nationalIdIssueDate}</span>
+                <span className="font-mono font-semibold text-white">{profile.nationalIdIssueDate}</span>
               </div>
               <div>
-                <span className="block text-[10px] text-teal-200/70">
+                <span className="block text-[10px] text-blue-200/80">
                   {isAr ? 'تاريخ الانتهاء' : 'Expiry Date'}
                 </span>
-                <span className="font-mono font-bold text-amber-300">
+                <span className="font-mono font-bold text-sky-200">
                   {profile.nationalIdExpiryDate}
                 </span>
               </div>
               <div>
-                <span className="block text-[10px] text-teal-200/70">
+                <span className="block text-[10px] text-blue-200/80">
                   {isAr ? 'الجنسية' : 'Nationality'}
                 </span>
-                <span className="font-semibold">
+                <span className="font-semibold text-white">
                   {isAr ? profile.nationalityAr : profile.nationalityEn}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Countdown Status Banner */}
           <div
             className={`flex items-start gap-3 rounded-2xl border p-4 text-xs ${
               daysRemaining <= 60
@@ -129,10 +126,10 @@ export const NationalIdPage: React.FC = () => {
         {/* Renewal Submission Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:col-span-7"
+          className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6 lg:col-span-7"
         >
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-teal-600" />
+            <ShieldCheck className="h-5 w-5 text-[#1D4A6D] dark:text-sky-400" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
               {isAr ? 'نموذج تحديث بيانات البطاقة المجددة' : 'Submit Renewed National ID Details'}
             </h2>
@@ -170,8 +167,8 @@ export const NationalIdPage: React.FC = () => {
             <label className="mb-1.5 block text-xs font-bold">
               {isAr ? 'نسخة البطاقة المدنية (الوجه الأمامي والخلفي)' : 'Civil ID Scan (Front & Back)'}
             </label>
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center transition hover:border-teal-500 hover:bg-teal-50/30 dark:border-slate-700 dark:bg-slate-800/50">
-              <Upload className="h-6 w-6 text-teal-600" />
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center transition hover:border-[#1D4A6D] hover:bg-blue-50/30 dark:border-slate-700 dark:bg-slate-800/50">
+              <Upload className="h-6 w-6 text-[#1D4A6D] dark:text-sky-400" />
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                 {attachment
                   ? `${isAr ? 'الملف المختار:' : 'Selected:'} ${attachment}`
@@ -193,7 +190,7 @@ export const NationalIdPage: React.FC = () => {
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800"
+              className="w-full rounded-xl bg-[#1D4A6D] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#153A57] sm:w-auto sm:py-2.5"
             >
               {isAr ? 'تحديث التاريخ وإرسال للمراجعة' : 'Submit Expiry Date Update'}
             </button>

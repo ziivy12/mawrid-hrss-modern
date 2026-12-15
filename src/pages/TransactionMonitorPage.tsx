@@ -33,12 +33,12 @@ export const TransactionMonitorPage: React.FC = () => {
   const active = filtered.find((t) => t.id === selectedId) ?? filtered[0];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-          {isAr ? 'متابعة المعاملات والطلبات (Transaction Monitor)' : 'Transaction Monitor'}
+        <h1 className="text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
+          {isAr ? 'متابعة المعاملات والطلبات' : 'Transaction Monitor'}
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
           {isAr
             ? 'تتبع لحظي ومرئي لجميع طلباتك ومسار الموافقات في كل مرحلة'
             : 'Real-time visual workflow stepper tracking every self-service transaction'}
@@ -46,14 +46,14 @@ export const TransactionMonitorPage: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="relative min-w-60 flex-1">
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:p-4">
+        <div className="relative flex-1">
           <Search className="pointer-events-none absolute top-2.5 h-4 w-4 text-slate-400 ltr:left-3 rtl:right-3" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={isAr ? 'ابحث برقم المعاملة أو العنوان...' : 'Search by reference or title...'}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs outline-none focus:border-teal-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 ltr:pl-9 ltr:pr-3 rtl:pl-3 rtl:pr-9"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs outline-none focus:border-[#1D4A6D] focus:bg-white dark:border-slate-700 dark:bg-slate-800 ltr:pl-9 ltr:pr-3 rtl:pl-3 rtl:pr-9"
           />
         </div>
         <select
@@ -70,7 +70,7 @@ export const TransactionMonitorPage: React.FC = () => {
         </select>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Transactions List */}
         <div className="space-y-2.5 lg:col-span-5">
           {filtered.map((trx) => {
@@ -81,12 +81,12 @@ export const TransactionMonitorPage: React.FC = () => {
                 onClick={() => setSelectedId(trx.id)}
                 className={`w-full rounded-2xl border p-4 text-start transition ${
                   isSelected
-                    ? 'border-teal-600 bg-teal-50/50 shadow-sm dark:border-teal-500 dark:bg-teal-900/20'
+                    ? 'border-[#1D4A6D] bg-blue-50/55 shadow-sm dark:border-sky-500 dark:bg-sky-900/20'
                     : 'border-slate-200/80 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-400">
+                  <span className="font-mono text-[11px] font-bold text-[#1D4A6D] dark:text-sky-400">
                     {trx.referenceNo}
                   </span>
                   <StatusBadge status={trx.status} lang={lang} />
@@ -104,15 +104,15 @@ export const TransactionMonitorPage: React.FC = () => {
         </div>
 
         {/* Visual Stepper Detail */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:col-span-7">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6 lg:col-span-7">
           {active ? (
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
                 <div>
-                  <span className="font-mono text-xs font-bold text-teal-700 dark:text-teal-400">
+                  <span className="font-mono text-xs font-bold text-[#1D4A6D] dark:text-sky-400">
                     {active.referenceNo}
                   </span>
-                  <h2 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
+                  <h2 className="mt-1 text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
                     {isAr ? active.titleAr : active.titleEn}
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-500">
@@ -124,13 +124,13 @@ export const TransactionMonitorPage: React.FC = () => {
 
               <div>
                 <h3 className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                  <GitPullRequestDraft className="h-4 w-4 text-teal-600" />
-                  {isAr ? 'مسار الاعتماد (Approval Workflow)' : 'Approval Workflow Timeline'}
+                  <GitPullRequestDraft className="h-4 w-4 text-[#1D4A6D] dark:text-sky-400" />
+                  {isAr ? 'مسار الاعتماد' : 'Approval Workflow Timeline'}
                 </h3>
 
-                <ol className="space-y-5">
+                <ol className="space-y-4">
                   {active.steps.map((step, i) => (
-                    <li key={i} className="relative flex gap-4">
+                    <li key={i} className="relative flex gap-3.5">
                       <div className="flex flex-col items-center">
                         {step.status === 'completed' && (
                           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
@@ -138,7 +138,7 @@ export const TransactionMonitorPage: React.FC = () => {
                           </div>
                         )}
                         {step.status === 'current' && (
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-700 ring-4 ring-amber-500/20 dark:bg-amber-500/20 dark:text-amber-300">
+                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-[#1D4A6D] ring-4 ring-blue-500/15 dark:bg-sky-500/20 dark:text-sky-300">
                             <Clock className="h-4 w-4" />
                           </div>
                         )}
@@ -157,7 +157,7 @@ export const TransactionMonitorPage: React.FC = () => {
                         )}
                       </div>
 
-                      <div className="flex-1 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+                      <div className="flex-1 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/50 sm:p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="text-sm font-bold text-slate-900 dark:text-white">
                             {isAr ? step.stageAr : step.stageEn}
