@@ -4,6 +4,7 @@ import type {
   EntitlementBalance,
   HRLetterRequest,
   LeaveTypeDefinition,
+  OmanSalaryGrade,
   PayslipRecord,
   PreferencesState,
   ScheduledRequest,
@@ -13,6 +14,139 @@ import type {
   VoluntaryTerminationDraft,
   WorklistItem,
 } from '../types/hrss';
+
+/**
+ * Official Oman Unified Civil Service Salary Table (Royal Decree 78/2013)
+ * Exact Basic Salary, Periodic Increment, Allowances, and Statutory Annual Leave
+ */
+export const OMAN_SALARY_GRADES: OmanSalaryGrade[] = [
+  {
+    code: 7,
+    nameAr: 'الدرجة السابعة',
+    nameEn: 'Grade 7',
+    basic: 830,
+    periodicIncrement: 20,
+    housing: 375,
+    electricity: 40,
+    water: 30,
+    telephone: 30,
+    transport: 125,
+    costOfLiving: 60,
+    annualLeaveDays: 48,
+  },
+  {
+    code: 8,
+    nameAr: 'الدرجة الثامنة',
+    nameEn: 'Grade 8',
+    basic: 730,
+    periodicIncrement: 15,
+    housing: 350,
+    electricity: 40,
+    water: 25,
+    telephone: 25,
+    transport: 110,
+    costOfLiving: 60,
+    annualLeaveDays: 48,
+  },
+  {
+    code: 9,
+    nameAr: 'الدرجة التاسعة',
+    nameEn: 'Grade 9',
+    basic: 550,
+    periodicIncrement: 15,
+    housing: 275,
+    electricity: 30,
+    water: 20,
+    telephone: 20,
+    transport: 80,
+    costOfLiving: 60,
+    annualLeaveDays: 48,
+  },
+  {
+    code: 10,
+    nameAr: 'الدرجة العاشرة',
+    nameEn: 'Grade 10',
+    basic: 460,
+    periodicIncrement: 15,
+    housing: 250,
+    electricity: 30,
+    water: 20,
+    telephone: 20,
+    transport: 70,
+    costOfLiving: 60,
+    annualLeaveDays: 48,
+  },
+  {
+    code: 11,
+    nameAr: 'الدرجة الحادية عشرة',
+    nameEn: 'Grade 11',
+    basic: 400,
+    periodicIncrement: 15,
+    housing: 180,
+    electricity: 25,
+    water: 20,
+    telephone: 20,
+    transport: 60,
+    costOfLiving: 80,
+    annualLeaveDays: 38,
+  },
+  {
+    code: 12,
+    nameAr: 'الدرجة الثانية عشرة',
+    nameEn: 'Grade 12',
+    basic: 360,
+    periodicIncrement: 8,
+    housing: 120,
+    electricity: 25,
+    water: 15,
+    telephone: 15,
+    transport: 55,
+    costOfLiving: 80,
+    annualLeaveDays: 38,
+  },
+  {
+    code: 13,
+    nameAr: 'الدرجة الثالثة عشرة',
+    nameEn: 'Grade 13',
+    basic: 310,
+    periodicIncrement: 8,
+    housing: 100,
+    electricity: 20,
+    water: 15,
+    telephone: 15,
+    transport: 50,
+    costOfLiving: 80,
+    annualLeaveDays: 38,
+  },
+  {
+    code: 14,
+    nameAr: 'الدرجة الرابعة عشرة',
+    nameEn: 'Grade 14',
+    basic: 270,
+    periodicIncrement: 8,
+    housing: 100,
+    electricity: 20,
+    water: 10,
+    telephone: 10,
+    transport: 40,
+    costOfLiving: 90,
+    annualLeaveDays: 38,
+  },
+  {
+    code: 15,
+    nameAr: 'الدرجة الخامسة عشرة',
+    nameEn: 'Grade 15',
+    basic: 250,
+    periodicIncrement: 7,
+    housing: 80,
+    electricity: 20,
+    water: 10,
+    telephone: 10,
+    transport: 40,
+    costOfLiving: 90,
+    annualLeaveDays: 28,
+  },
+];
 
 export const OMAN_GOVERNORATES: Record<string, { ar: string; en: string; wilayats: { ar: string; en: string }[] }> = {
   muscat: {
@@ -391,9 +525,10 @@ export const INITIAL_PROFILE: EmployeeProfile = {
   businessGroupEn: 'Sultanate of Oman — Ministry of Labour (Demo Sandbox)',
   departmentAr: 'المديرية العامة للتحول الرقمي وتقنية المعلومات',
   departmentEn: 'Directorate General of Digital Transformation & IT',
-  jobTitleAr: 'أخصائي أول نظم معلومات وموارد بشرية',
-  jobTitleEn: 'Senior HR Information Systems Specialist',
-  grade: 'الدرجة التاسعة (Grade 9)',
+  jobTitleAr: 'أخصائي نظم معلومات وموارد بشرية',
+  jobTitleEn: 'HR Information Systems Specialist',
+  gradeCode: 11,
+  grade: 'الدرجة الحادية عشرة (Grade 11)',
   maritalStatus: 'married',
   dateOfBirth: '1991-04-18',
   hireDate: '2016-09-04',
@@ -466,47 +601,45 @@ export const INITIAL_PROFILE: EmployeeProfile = {
   ],
 };
 
-function generatePayslips(): PayslipRecord[] {
+export function generatePayslipsForGrade(gradeCode: number): PayslipRecord[] {
+  const grade =
+    OMAN_SALARY_GRADES.find((g) => g.code === gradeCode) ??
+    OMAN_SALARY_GRADES.find((g) => g.code === 9)!;
+
   const months = [
-    { mAr: 'نوفمبر', mEn: 'NOV', fullEn: 'November', year: 2026, day: '25', run: '904210', overtime: 0 },
-    { mAr: 'أكتوبر', mEn: 'OCT', fullEn: 'October', year: 2026, day: '25', run: '899145', overtime: 45 },
-    { mAr: 'سبتمبر', mEn: 'SEP', fullEn: 'September', year: 2026, day: '24', run: '893812', overtime: 0 },
-    { mAr: 'أغسطس', mEn: 'AUG', fullEn: 'August', year: 2026, day: '25', run: '888420', overtime: 0 },
-    { mAr: 'يوليو', mEn: 'JUL', fullEn: 'July', year: 2026, day: '26', run: '882901', overtime: 60 },
-    { mAr: 'يونيو', mEn: 'JUN', fullEn: 'June', year: 2026, day: '24', run: '877344', overtime: 0 },
-    { mAr: 'مايو', mEn: 'MAY', fullEn: 'May', year: 2026, day: '25', run: '871290', overtime: 0 },
-    { mAr: 'أبريل', mEn: 'APR', fullEn: 'April', year: 2026, day: '26', run: '865802', overtime: 35 },
-    { mAr: 'مارس', mEn: 'MAR', fullEn: 'March', year: 2026, day: '25', run: '860110', overtime: 0 },
-    { mAr: 'فبراير', mEn: 'FEB', fullEn: 'February', year: 2026, day: '24', run: '854998', overtime: 0 },
-    { mAr: 'يناير', mEn: 'JAN', fullEn: 'January', year: 2026, day: '25', run: '849201', overtime: 0 },
-    { mAr: 'ديسمبر', mEn: 'DEC', fullEn: 'December', year: 2025, day: '24', run: '843550', overtime: 80 },
+    { mAr: 'نوفمبر', mEn: 'NOV', fullEn: 'November', year: 2026, day: '25', run: '904210', hasIncrement: true },
+    { mAr: 'أكتوبر', mEn: 'OCT', fullEn: 'October', year: 2026, day: '25', run: '899145', hasIncrement: true },
+    { mAr: 'سبتمبر', mEn: 'SEP', fullEn: 'September', year: 2026, day: '24', run: '893812', hasIncrement: true },
+    { mAr: 'أغسطس', mEn: 'AUG', fullEn: 'August', year: 2026, day: '25', run: '888420', hasIncrement: true },
+    { mAr: 'يوليو', mEn: 'JUL', fullEn: 'July', year: 2026, day: '26', run: '882901', hasIncrement: true },
+    { mAr: 'يونيو', mEn: 'JUN', fullEn: 'June', year: 2026, day: '24', run: '877344', hasIncrement: true },
+    { mAr: 'مايو', mEn: 'MAY', fullEn: 'May', year: 2026, day: '25', run: '871290', hasIncrement: true },
+    { mAr: 'أبريل', mEn: 'APR', fullEn: 'April', year: 2026, day: '26', run: '865802', hasIncrement: true },
+    { mAr: 'مارس', mEn: 'MAR', fullEn: 'March', year: 2026, day: '25', run: '860110', hasIncrement: true },
+    { mAr: 'فبراير', mEn: 'FEB', fullEn: 'February', year: 2026, day: '24', run: '854998', hasIncrement: true },
+    { mAr: 'يناير', mEn: 'JAN', fullEn: 'January', year: 2026, day: '25', run: '849201', hasIncrement: true },
+    { mAr: 'ديسمبر', mEn: 'DEC', fullEn: 'December', year: 2025, day: '24', run: '843550', hasIncrement: false },
   ];
 
-  return months.map((m, idx) => {
-    const basic = idx === 11 ? 820.0 : 845.0; // annual periodic increment in Jan 2026
-    const housing = 340.0;
-    const electricityWater = 68.0;
-    const transport = 140.0;
-    const natureOfWork = 120.0;
+  return months.map((m) => {
+    // Exact Royal Decree 78/2013 base for 2026, and minus 1 increment or exact base for Dec 2025
+    const basic = m.hasIncrement ? grade.basic : Math.max(200, grade.basic - grade.periodicIncrement);
     const earnings = [
-      { code: 'BASIC', labelAr: 'الراتب الأساسي', labelEn: 'Basic Salary', amount: basic },
-      { code: 'HOUSING', labelAr: 'بدل السكن', labelEn: 'Housing Allowance', amount: housing },
-      { code: 'UTILITIES', labelAr: 'بدل الكهرباء والمياه', labelEn: 'Electricity & Water Allowance', amount: electricityWater },
-      { code: 'TRANSPORT', labelAr: 'بدل النقل', labelEn: 'Transport Allowance', amount: transport },
-      { code: 'NATURE', labelAr: 'علاوة طبيعة عمل (تقنية)', labelEn: 'Nature of Work Allowance (IT)', amount: natureOfWork },
+      { code: 'BASIC', labelAr: 'الراتب الأساسي (جدول 78/2013)', labelEn: 'Basic Salary (RD 78/2013)', amount: basic },
+      { code: 'HOUSING', labelAr: 'بدل السكن', labelEn: 'Housing Allowance', amount: grade.housing },
+      { code: 'ELECTRICITY', labelAr: 'بدل الكهرباء', labelEn: 'Electricity Allowance', amount: grade.electricity },
+      { code: 'WATER', labelAr: 'بدل الماء', labelEn: 'Water Allowance', amount: grade.water },
+      { code: 'TRANSPORT', labelAr: 'بدل النقل (الانتقال)', labelEn: 'Transport Allowance', amount: grade.transport },
+      { code: 'PHONE', labelAr: 'بدل الهاتف', labelEn: 'Telephone Allowance', amount: grade.telephone },
+      { code: 'COLA', labelAr: 'علاوة غلاء المعيشة', labelEn: 'Cost of Living Allowance', amount: grade.costOfLiving },
     ];
-    if (m.overtime > 0) {
-      earnings.push({
-        code: 'OT',
-        labelAr: 'مكافأة عمل إضافي / لجنة',
-        labelEn: 'Committee / Overtime Allowance',
-        amount: m.overtime,
-      });
-    }
+
+    const grossPay = Number(earnings.reduce((s, e) => s + e.amount, 0).toFixed(3));
 
     // Official Oman Social Protection Law (Royal Decree 52/2023):
-    // Employee pays 8.0% total (7.5% Pension + 0.5% Job Security) capped at 3,000 OMR insurable wage
-    const insurableWage = Math.min(3000, basic + housing + electricityWater + transport);
+    // Insurable wage = Comprehensive Gross Salary (Basic + Allowances) capped at 3,000 OMR
+    // Employee pays 8.0% total (7.5% Pension + 0.5% Job Security)
+    const insurableWage = Math.min(3000, grossPay);
     const spfPension = Number((insurableWage * 0.075).toFixed(3));
     const jobSecurity = Number((insurableWage * 0.005).toFixed(3));
     const deductions = [
@@ -524,7 +657,6 @@ function generatePayslips(): PayslipRecord[] {
       },
     ];
 
-    const grossPay = Number(earnings.reduce((s, e) => s + e.amount, 0).toFixed(3));
     const totalDeductions = Number(deductions.reduce((s, d) => s + d.amount, 0).toFixed(3));
     const netPay = Number((grossPay - totalDeductions).toFixed(3));
 
@@ -540,13 +672,13 @@ function generatePayslips(): PayslipRecord[] {
       grossPay,
       totalDeductions,
       netPay,
-      paymentMethodAr: 'تحويل بنكي مباشر — بنك مسقط (OM42 •••• 4821)',
-      paymentMethodEn: 'Direct Bank Transfer — Bank Muscat (OM42 •••• 4821)',
+      paymentMethodAr: 'تحويل بنكي مباشر — بنك مسقط (حساب افتراضي OM42 •••• 4821)',
+      paymentMethodEn: 'Direct Bank Transfer — Bank Muscat (Demo OM42 •••• 4821)',
     };
   });
 }
 
-export const INITIAL_PAYSLIPS: PayslipRecord[] = generatePayslips();
+export const INITIAL_PAYSLIPS: PayslipRecord[] = generatePayslipsForGrade(11);
 
 export const INITIAL_ABSENCES: AbsenceRecord[] = [
   {
@@ -643,13 +775,13 @@ export const INITIAL_BALANCES: EntitlementBalance[] = [
   {
     id: 'bal-annual',
     typeCode: 'ANNUAL',
-    planNameAr: 'الإجازة الاعتيادية السنوية (48 يوماً — الدرجات 1–10)',
-    planNameEn: 'Oman Annual Leave Plan (48 Days — Grades 1–10)',
-    accruedDays: 48,
-    carryOverDays: 12,
+    planNameAr: 'الإجازة الاعتيادية السنوية (38 يوماً — الدرجة الحادية عشرة)',
+    planNameEn: 'Oman Annual Leave Plan (38 Days — Grade 11)',
+    accruedDays: 38,
+    carryOverDays: 10,
     usedDays: 13,
     pendingDays: 5,
-    remainingDays: 42,
+    remainingDays: 30,
     asOfDate: '2026-12-15',
   },
   {

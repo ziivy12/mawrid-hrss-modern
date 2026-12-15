@@ -1,9 +1,9 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import {
+  generatePayslipsForGrade,
   INITIAL_ABSENCES,
   INITIAL_BALANCES,
   INITIAL_HR_LETTERS,
-  INITIAL_PAYSLIPS,
   INITIAL_PREFERENCES,
   INITIAL_PROFILE,
   INITIAL_SCHEDULED_REQUESTS,
@@ -13,6 +13,7 @@ import {
   INITIAL_VACATION_RULES,
   INITIAL_WORKLIST,
   OMAN_LEAVE_TYPES,
+  OMAN_SALARY_GRADES,
 } from '../data/mockData';
 import type {
   AbsenceRecord,
@@ -34,7 +35,7 @@ import type {
   WorklistItem,
 } from '../types/hrss';
 
-const STORAGE_KEY = 'mawrid_v2_demo_state_v2';
+const STORAGE_KEY = 'mawrid_v2_demo_state_v3';
 
 interface PersistedState {
   profile: EmployeeProfile;
@@ -107,6 +108,7 @@ interface MawridContextValue {
   dismissToast: (id: string) => void;
   updatePreferences: (patch: Partial<PreferencesState>) => void;
   toggleFavorite: (page: NavPageId) => void;
+  changeSalaryGrade: (gradeCode: number) => void;
   updateBasicDetails: (patch: Partial<Pick<EmployeeProfile, 'maritalStatus' | 'organizationEmail'>>) => void;
   upsertPhone: (phone: PhoneRecord) => void;
   deletePhone: (id: string) => void;
@@ -190,6 +192,47 @@ export const MawridProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
   const todayISO = () => new Date().toISOString().slice(0, 10);
+
+  const payslips = useMemo(
+    () => generatePayslipsForGrade(state.profile.gradeCode ?? 11),
+    [state.profile.gradeCode]
+  );
+
+  const changeSalaryGrade = useCallback(
+    (gradeCode: number) => {
+      const gradeObj = OMAN_SALARY_GRADES.find((g) => g.code === gradeCode);
+      if (!gradeObj) return;
+      setState((prev) => ({
+        ...prev,
+        profile: {
+          ...prev.profile,
+          gradeCode: gradeObj.code,
+          grade: `${gradeObj.nameAr} (${gradeObj.nameEn})`,
+        },
+        balances: prev.balances.map((b) => {
+          if (b.typeCode !== 'ANNUAL') return b;
+          const remaining = Math.max(0, gradeObj.annualLeaveDays + b.carryOverDays - b.usedDays - b.pendingDays);
+          return {
+            ...b,
+            planNameAr: `الإجازة الاعتيادية السنوية (${gradeObj.annualLeaveDays} يوماً — ${gradeObj.nameAr})`,
+            planNameEn: `Oman Annual Leave Plan (${gradeObj.annualLeaveDays} Days — ${gradeObj.nameEn})`,
+            accruedDays: gradeObj.annualLeaveDays,
+            remainingDays: remaining,
+          };
+        }),
+      }));
+      pushToast(
+        state.preferences.language === 'ar'
+          ? `تم التبديل إلى ${gradeObj.nameAr} (جدول 78/2013)`
+          : `Switched to ${gradeObj.nameEn} (RD 78/2013)`,
+        state.preferences.language === 'ar'
+          ? `الراتب الأساسي ${gradeObj.basic} ر.ع • الإجازة الاعتيادية ${gradeObj.annualLeaveDays} يوماً`
+          : `Basic OMR ${gradeObj.basic} • Annual Leave ${gradeObj.annualLeaveDays} days`,
+        'info'
+      );
+    },
+    [pushToast, state.preferences.language]
+  );
 
   const updatePreferences = useCallback((patch: Partial<PreferencesState>) => {
     setState((prev) => ({
@@ -818,7 +861,7 @@ export const MawridProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         activePage,
         setActivePage,
         profile: state.profile,
-        payslips: INITIAL_PAYSLIPS,
+        payslips,
         absences: state.absences,
         balances: state.balances,
         hrLetters: state.hrLetters,
@@ -834,6 +877,7 @@ export const MawridProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         dismissToast,
         updatePreferences,
         toggleFavorite,
+        changeSalaryGrade,
         updateBasicDetails,
         upsertPhone,
         deletePhone,

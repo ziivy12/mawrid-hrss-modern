@@ -21,10 +21,12 @@ import {
   Legend,
 } from 'recharts';
 import { useMawrid } from '../context/MawridContext';
+import { OMAN_SALARY_GRADES } from '../data/mockData';
 import { formatOMR } from '../i18n/translations';
 
 export const PayslipPage: React.FC = () => {
-  const { payslips, profile, preferences, updatePreferences, pushToast } = useMawrid();
+  const { payslips, profile, preferences, updatePreferences, changeSalaryGrade, pushToast } =
+    useMawrid();
   const lang = preferences.language;
   const isAr = lang === 'ar';
   const masked = preferences.hideSalaryAmounts;
@@ -111,26 +113,47 @@ export const PayslipPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Period Selector Bar */}
-      <div className="no-print flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-          <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-[#1D4A6D] dark:text-sky-400" />
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
-              {isAr ? 'اختر شهر الراتب:' : 'Select Pay Period:'}
-            </label>
+      {/* Period & Official Grade Selector Bar */}
+      <div className="no-print flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
+            <div className="flex items-center gap-1.5">
+              <Calendar className="h-4 w-4 text-[#1D4A6D] dark:text-sky-400" />
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                {isAr ? 'الشهر:' : 'Period:'}
+              </label>
+            </div>
+            <select
+              value={selectedId}
+              onChange={(e) => setSelectedId(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-[#1D4A6D] dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:w-auto sm:text-sm"
+            >
+              {payslips.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {isAr ? `${p.monthAr} — ${p.payDate}` : `${p.monthEn} — ${p.payDate}`}
+                </option>
+              ))}
+            </select>
           </div>
-          <select
-            value={selectedId}
-            onChange={(e) => setSelectedId(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-[#1D4A6D] dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:w-auto"
-          >
-            {payslips.map((p) => (
-              <option key={p.id} value={p.id}>
-                {isAr ? `${p.monthAr} — ${p.payDate}` : `${p.monthEn} — ${p.payDate}`}
-              </option>
-            ))}
-          </select>
+
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              {isAr ? 'الدرجة المالية (جدول 78/2013):' : 'Salary Grade (RD 78/2013):'}
+            </label>
+            <select
+              value={profile.gradeCode ?? 11}
+              onChange={(e) => changeSalaryGrade(Number(e.target.value))}
+              className="w-full rounded-xl border border-blue-300 bg-blue-50/70 px-3 py-2 text-xs font-bold text-[#102A43] outline-none focus:border-[#1D4A6D] dark:border-sky-700 dark:bg-sky-900/30 dark:text-sky-200 sm:w-auto sm:text-sm"
+            >
+              {OMAN_SALARY_GRADES.map((g) => (
+                <option key={g.code} value={g.code}>
+                  {isAr
+                    ? `${g.nameAr} (أساسي ${g.basic} ر.ع)`
+                    : `${g.nameEn} (Basic OMR ${g.basic})`}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {previous && !masked && (
@@ -282,8 +305,8 @@ export const PayslipPage: React.FC = () => {
               </div>
               <p className="pt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                 {isAr
-                  ? 'وفق قانون الحماية الاجتماعية (52/2023): إجمالي استقطاع الموظف 8% (7.5% تقاعد + 0.5% أمان وظيفي)، بينما تتحمل جهة العمل 14.5% إضافية (11% تقاعد + 0.5% أمان + 1% أمومة + 1% إصابات عمل + 1% مرضية).'
-                  : 'Per Oman Social Protection Law (52/2023): Employee pays 8% (7.5% Pension + 0.5% Job Security); Employer contributes an additional 14.5% (not deducted from pay).'}
+                  ? 'وفق قانون الحماية الاجتماعية (52/2023 — جميع الفروع مفعّلة حتى يوليو 2025): استقطاع الموظف 8% (7.5% تقاعد + 0.5% أمان وظيفي)، بينما تتحمل جهة العمل 14.5% إضافية (11% تقاعد + 0.5% أمان + 1% إصابات عمل + 1% أمومة + 1% إجازات مرضية وغير اعتيادية).'
+                  : 'Per Oman Social Protection Law (52/2023 — all branches active as of Jul 2025): Employee pays 8% (7.5% Pension + 0.5% Job Security); Employer pays 14.5% (11% Pension + 0.5% Job Security + 1% Work Injury + 1% Maternity + 1% Sick Leave).'}
               </p>
             </div>
           </div>

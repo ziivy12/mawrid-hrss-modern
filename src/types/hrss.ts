@@ -48,6 +48,21 @@ export interface EmergencyContact {
   phone: string;
 }
 
+export interface OmanSalaryGrade {
+  code: number; // e.g., 7..15
+  nameAr: string;
+  nameEn: string;
+  basic: number;
+  periodicIncrement: number;
+  housing: number;
+  electricity: number;
+  water: number;
+  telephone: number;
+  transport: number;
+  costOfLiving: number;
+  annualLeaveDays: number;
+}
+
 export interface EmployeeProfile {
   employeeNumber: string;
   fullNameAr: string;
@@ -59,6 +74,7 @@ export interface EmployeeProfile {
   departmentEn: string;
   jobTitleAr: string;
   jobTitleEn: string;
+  gradeCode: number;
   grade: string;
   maritalStatus: 'married' | 'single' | 'divorced' | 'widowed';
   dateOfBirth: string;
