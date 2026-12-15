@@ -280,6 +280,11 @@ export const PayslipPage: React.FC = () => {
                 </span>
                 <span className="font-mono">{formatOMR(current.netPay, lang, masked)}</span>
               </div>
+              <p className="pt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                {isAr
+                  ? 'وفق قانون الحماية الاجتماعية (52/2023): إجمالي استقطاع الموظف 8% (7.5% تقاعد + 0.5% أمان وظيفي)، بينما تتحمل جهة العمل 14.5% إضافية (11% تقاعد + 0.5% أمان + 1% أمومة + 1% إصابات عمل + 1% مرضية).'
+                  : 'Per Oman Social Protection Law (52/2023): Employee pays 8% (7.5% Pension + 0.5% Job Security); Employer contributes an additional 14.5% (not deducted from pay).'}
+              </p>
             </div>
           </div>
         </div>

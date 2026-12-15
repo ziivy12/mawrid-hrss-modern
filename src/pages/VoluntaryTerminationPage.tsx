@@ -10,9 +10,10 @@ import {
 import { useMawrid } from '../context/MawridContext';
 
 export const VoluntaryTerminationPage: React.FC = () => {
-  const { termination, profile, preferences, saveTermination } = useMawrid();
+  const { termination, profile, balances, preferences, saveTermination } = useMawrid();
   const lang = preferences.language;
   const isAr = lang === 'ar';
+  const annualRemaining = balances.find((b) => b.typeCode === 'ANNUAL')?.remainingDays ?? 42;
 
   const [reason, setReason] = useState(termination.reason || 'career_opportunity');
   const [noticeDays, setNoticeDays] = useState(termination.noticeDays || 30);
@@ -57,16 +58,18 @@ export const VoluntaryTerminationPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+      <div className="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50/80 p-4 text-xs text-[#102A43] dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-100">
+        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4A6D] dark:text-sky-400" />
         <div>
           <p className="font-bold">
-            {isAr ? 'تنبيه — بيئة تطوير تجريبية' : 'Notice — Synthetic Development Sandbox'}
+            {isAr
+              ? 'القاعدة النظامية للاستقالة (قانون الخدمة المدنية العُماني 120/2004)'
+              : 'Statutory Resignation Rule (Oman Civil Service Law 120/2004)'}
           </p>
           <p className="mt-1 leading-relaxed">
             {isAr
-              ? 'تتيح لك هذه الشاشة تجربة مسار إنهاء الخدمة الاختياري بشكل آمن دون أي تأثير حقيقي.'
-              : 'This screen demonstrates the modernized Voluntary Termination workflow safely using mock state only.'}
+              ? 'تُقدم الاستقالة مكتوبة وغير مقيدة بشرط، ويجب البت فيها بالقبول أو الرفض خلال 30 يوماً من تاريخ تقديمها وإلا اعتُبرت مقبولة بحكم القانون، مع استمرار الموظف في عمله حتى الإبلاغ بالقرار أو انقضاء المدة. (جميع البيانات هنا تجريبية).'
+              : 'Resignation must be submitted unconditionally in writing; management must decide within 30 days or it is deemed accepted by law. Employees remain on duty until notified or 30 days elapse. (Demo sandbox only).'}
           </p>
         </div>
       </div>
@@ -246,7 +249,9 @@ export const VoluntaryTerminationPage: React.FC = () => {
               </div>
               <div className="flex justify-between rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
                 <dt className="text-slate-500">{isAr ? 'رصيد الإجازات القابل للتعويض' : 'Encashable Leave'}</dt>
-                <dd className="font-bold">{isAr ? '34 يوماً' : '34 Days'}</dd>
+                <dd className="font-bold">
+                  {annualRemaining} {isAr ? 'يوماً' : 'Days'}
+                </dd>
               </div>
             </dl>
           </div>

@@ -34,7 +34,7 @@ import type {
   WorklistItem,
 } from '../types/hrss';
 
-const STORAGE_KEY = 'mawrid_v2_demo_state_v1';
+const STORAGE_KEY = 'mawrid_v2_demo_state_v2';
 
 interface PersistedState {
   profile: EmployeeProfile;

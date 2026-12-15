@@ -196,7 +196,7 @@ export const DashboardPage: React.FC = () => {
             <div
               className="h-full rounded-full bg-[#1D4A6D] transition-all dark:bg-sky-400"
               style={{
-                width: `${Math.min(100, Math.round((annualBalance.remainingDays / 52) * 100))}%`,
+                width: `${Math.min(100, Math.round((annualBalance.remainingDays / Math.max(1, annualBalance.accruedDays + annualBalance.carryOverDays)) * 100))}%`,
               }}
             />
           </div>

@@ -52,6 +52,23 @@ export const AbsencePage: React.FC = () => {
     return diff > 0 ? diff : 0;
   }, [startDate, endDate]);
 
+  const validationError = useMemo(() => {
+    if (calculatedDays <= 0) {
+      return isAr ? 'يجب أن يكون تاريخ النهاية مساوياً أو بعد تاريخ البداية.' : 'End date must be on or after start date.';
+    }
+    if (matchingBalance && calculatedDays > matchingBalance.remainingDays) {
+      return isAr
+        ? `تجاوزت الرصيد المتبقي المتاح (${matchingBalance.remainingDays} يوماً فقط متبقية لهذا النوع).`
+        : `Requested days exceed your remaining balance (${matchingBalance.remainingDays} days available).`;
+    }
+    if (selectedLeaveDef.maxDaysPerYear && calculatedDays > selectedLeaveDef.maxDaysPerYear) {
+      return isAr
+        ? `الحد الأقصى الرسمي لهذا النوع هو ${selectedLeaveDef.maxDaysPerYear} يوماً (${selectedLeaveDef.legalRefAr}).`
+        : `Statutory maximum for this leave type is ${selectedLeaveDef.maxDaysPerYear} days (${selectedLeaveDef.legalRefEn}).`;
+    }
+    return '';
+  }, [calculatedDays, matchingBalance, selectedLeaveDef, isAr]);
+
   const filteredAbsences = useMemo(() => {
     return absences.filter((a) => {
       const def = OMAN_LEAVE_TYPES.find((l) => l.code === a.typeCode);
@@ -65,7 +82,7 @@ export const AbsencePage: React.FC = () => {
   }, [absences, search, typeFilter, approvalFilter, statusFilter]);
 
   const handleCreate = (asDraft: boolean) => {
-    if (calculatedDays <= 0) return;
+    if (calculatedDays <= 0 || (!asDraft && validationError)) return;
     submitAbsence(
       {
         typeCode: newType,
@@ -411,70 +428,113 @@ export const AbsencePage: React.FC = () => {
         </>
       ) : (
         /* Entitlement Balances Tab */
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {balances.map((bal) => {
-            const totalPool = bal.accruedDays + bal.carryOverDays;
-            const pct = totalPool > 0 ? Math.round((bal.remainingDays / totalPool) * 100) : 0;
-            return (
-              <div
-                key={bal.id}
-                className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white sm:text-base">
-                      {isAr ? bal.planNameAr : bal.planNameEn}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      {isAr ? `الرصيد حتى تاريخ ${bal.asOfDate}` : `Balance as of ${bal.asOfDate}`}
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {balances.map((bal) => {
+              const totalPool = bal.accruedDays + bal.carryOverDays;
+              const pct = totalPool > 0 ? Math.round((bal.remainingDays / totalPool) * 100) : 0;
+              return (
+                <div
+                  key={bal.id}
+                  className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white sm:text-base">
+                        {isAr ? bal.planNameAr : bal.planNameEn}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        {isAr ? `الرصيد حتى تاريخ ${bal.asOfDate}` : `Balance as of ${bal.asOfDate}`}
+                      </p>
+                    </div>
+                    <div className="shrink-0 text-end">
+                      <span className="text-3xl font-extrabold text-[#1D4A6D] dark:text-sky-400">
+                        {bal.remainingDays}
+                      </span>
+                      <span className="block text-[11px] text-slate-400">
+                        {isAr ? 'يوم متاح' : 'days left'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#1D4A6D] to-sky-500"
+                      style={{ width: `${Math.min(100, pct)}%` }}
+                    />
+                  </div>
+
+                  <div className="mt-4 grid grid-cols-4 gap-2 text-center text-xs">
+                    <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
+                      <span className="block text-[10px] text-slate-400">
+                        {isAr ? 'المكتسب' : 'Accrued'}
+                      </span>
+                      <span className="font-bold">{bal.accruedDays}</span>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
+                      <span className="block text-[10px] text-slate-400">
+                        {isAr ? 'المرحّل' : 'Carry'}
+                      </span>
+                      <span className="font-bold">{bal.carryOverDays}</span>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
+                      <span className="block text-[10px] text-slate-400">
+                        {isAr ? 'المستخدم' : 'Used'}
+                      </span>
+                      <span className="font-bold text-amber-600">{bal.usedDays}</span>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
+                      <span className="block text-[10px] text-slate-400">
+                        {isAr ? 'المعلّق' : 'Pending'}
+                      </span>
+                      <span className="font-bold text-sky-600">{bal.pendingDays}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Official Oman Statutory Reference Directory */}
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-4">
+              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                {isAr
+                  ? 'دليل الاستحقاقات الرسمية (قانون الخدمة المدنية العُماني 120/2004 والحماية الاجتماعية 52/2023)'
+                  : 'Official Oman Statutory Leave Directory (Civil Service Law 120/2004 & Social Protection 52/2023)'}
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-500">
+                {isAr
+                  ? 'الضوابط والمدد الرسمية المعتمدة لأنواع الإجازات الـ 19 في نظام مورد'
+                  : 'Official rules and maximum durations across all 19 Mawrid leave types'}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {OMAN_LEAVE_TYPES.filter((l) => l.code !== 'UNAUTHORIZED').map((lt) => (
+                <div
+                  key={lt.code}
+                  className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-xs font-extrabold text-slate-900 dark:text-white">
+                      {isAr ? lt.nameAr : lt.nameEn}
                     </p>
+                    {lt.maxDaysPerYear && (
+                      <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#1D4A6D] dark:bg-sky-500/20 dark:text-sky-300">
+                        {lt.maxDaysPerYear} {isAr ? 'يوم' : 'd'}
+                      </span>
+                    )}
                   </div>
-                  <div className="shrink-0 text-end">
-                    <span className="text-3xl font-extrabold text-[#1D4A6D] dark:text-sky-400">
-                      {bal.remainingDays}
-                    </span>
-                    <span className="block text-[11px] text-slate-400">
-                      {isAr ? 'يوم متاح' : 'days left'}
-                    </span>
-                  </div>
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                    {isAr ? lt.ruleHintAr : lt.ruleHintEn}
+                  </p>
+                  <p className="mt-2 text-[10px] font-semibold text-[#1D4A6D]/80 dark:text-sky-400/80">
+                    {isAr ? lt.legalRefAr : lt.legalRefEn}
+                  </p>
                 </div>
-
-                <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#1D4A6D] to-sky-500"
-                    style={{ width: `${Math.min(100, pct)}%` }}
-                  />
-                </div>
-
-                <div className="mt-4 grid grid-cols-4 gap-2 text-center text-xs">
-                  <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
-                    <span className="block text-[10px] text-slate-400">
-                      {isAr ? 'المكتسب' : 'Accrued'}
-                    </span>
-                    <span className="font-bold">{bal.accruedDays}</span>
-                  </div>
-                  <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
-                    <span className="block text-[10px] text-slate-400">
-                      {isAr ? 'المرحّل' : 'Carry'}
-                    </span>
-                    <span className="font-bold">{bal.carryOverDays}</span>
-                  </div>
-                  <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
-                    <span className="block text-[10px] text-slate-400">
-                      {isAr ? 'المستخدم' : 'Used'}
-                    </span>
-                    <span className="font-bold text-amber-600">{bal.usedDays}</span>
-                  </div>
-                  <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
-                    <span className="block text-[10px] text-slate-400">
-                      {isAr ? 'المعلّق' : 'Pending'}
-                    </span>
-                    <span className="font-bold text-sky-600">{bal.pendingDays}</span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+              ))}
+            </div>
+          </div>
         </div>
       )}
 
@@ -520,18 +580,36 @@ export const AbsencePage: React.FC = () => {
               <div className="flex items-start gap-2.5 rounded-2xl border border-blue-200 bg-blue-50/70 p-3.5 text-xs text-blue-950 dark:border-sky-800/60 dark:bg-sky-900/20 dark:text-sky-200">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4A6D] dark:text-sky-400" />
                 <div className="space-y-1">
-                  <p className="font-semibold">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-md bg-white/80 px-2 py-0.5 text-[10px] font-bold text-[#1D4A6D] dark:bg-slate-800 dark:text-sky-300">
+                      {isAr ? selectedLeaveDef.legalRefAr : selectedLeaveDef.legalRefEn}
+                    </span>
+                    {selectedLeaveDef.maxDaysPerYear && (
+                      <span className="rounded-md bg-[#1D4A6D] px-2 py-0.5 text-[10px] font-bold text-white">
+                        {isAr
+                          ? `الحد الرسمي: ${selectedLeaveDef.maxDaysPerYear} يوماً`
+                          : `Statutory Cap: ${selectedLeaveDef.maxDaysPerYear} days`}
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-semibold leading-relaxed">
                     {isAr ? selectedLeaveDef.ruleHintAr : selectedLeaveDef.ruleHintEn}
                   </p>
                   {matchingBalance && (
-                    <p className="text-[11px] opacity-85">
+                    <p className="text-[11px] opacity-90">
                       {isAr
-                        ? `رصيدك المتبقي الحالي لهذا النوع: ${matchingBalance.remainingDays} يوماً`
-                        : `Your available balance for this type: ${matchingBalance.remainingDays} days`}
+                        ? `رصيدك المتبقي الحالي لهذا النوع: ${matchingBalance.remainingDays} يوماً (من أصل ${matchingBalance.accruedDays + matchingBalance.carryOverDays})`
+                        : `Your available balance: ${matchingBalance.remainingDays} days (of ${matchingBalance.accruedDays + matchingBalance.carryOverDays})`}
                     </p>
                   )}
                 </div>
               </div>
+
+              {validationError && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
+                  {validationError}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
@@ -633,7 +711,7 @@ export const AbsencePage: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  disabled={calculatedDays <= 0}
+                  disabled={calculatedDays <= 0 || Boolean(validationError)}
                   onClick={() => handleCreate(false)}
                   className="rounded-xl bg-[#1D4A6D] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#153A57] disabled:opacity-40"
                 >

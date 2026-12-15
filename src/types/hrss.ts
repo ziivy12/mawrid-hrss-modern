@@ -121,6 +121,8 @@ export interface LeaveTypeDefinition {
   maxDaysPerYear?: number;
   requiresDocument?: boolean;
   paidStatus: 'full' | 'partial' | 'unpaid';
+  legalRefAr: string;
+  legalRefEn: string;
   ruleHintAr: string;
   ruleHintEn: string;
 }
