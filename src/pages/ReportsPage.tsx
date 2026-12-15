@@ -184,6 +184,37 @@ export const ReportsPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Official SPF 52/2023 (182-Day) Sick Leave Pay Brackets */}
+          <div className="rounded-2xl border border-blue-200/80 bg-blue-50/50 p-4 dark:border-sky-800/50 dark:bg-sky-900/15">
+            <p className="text-xs font-extrabold text-[#102A43] dark:text-sky-200">
+              {isAr
+                ? 'شرائح الإجازة المرضية الرسمية — 182 يوماً سنوياً (قانون الحماية الاجتماعية 52/2023 والمرسوم 60/2025)'
+                : 'Official Annual Sick Leave Brackets — 182 Days/Year (SPF Law 52/2023 & RD 60/2025)'}
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2 text-center text-[11px] sm:grid-cols-5">
+              {[
+                { rangeAr: 'اليوم 1 – 7', rangeEn: 'Days 1–7', pct: '100%', payerAr: 'جهة العمل', payerEn: 'Employer' },
+                { rangeAr: 'اليوم 8 – 21', rangeEn: 'Days 8–21', pct: '100%', payerAr: 'صندوق الحماية', payerEn: 'SPF' },
+                { rangeAr: 'اليوم 22 – 35', rangeEn: 'Days 22–35', pct: '75%', payerAr: 'صندوق الحماية', payerEn: 'SPF' },
+                { rangeAr: 'اليوم 36 – 70', rangeEn: 'Days 36–70', pct: '50%', payerAr: 'صندوق الحماية', payerEn: 'SPF' },
+                { rangeAr: 'اليوم 71 – 182', rangeEn: 'Days 71–182', pct: '35%', payerAr: 'صندوق الحماية', payerEn: 'SPF' },
+              ].map((b, i) => (
+                <div
+                  key={i}
+                  className="rounded-xl border border-blue-100 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <span className="block font-bold text-[#1D4A6D] dark:text-sky-300">{b.pct}</span>
+                  <span className="mt-0.5 block font-semibold text-slate-700 dark:text-slate-200">
+                    {isAr ? b.rangeAr : b.rangeEn}
+                  </span>
+                  <span className="block text-[10px] text-slate-400">
+                    {isAr ? b.payerAr : b.payerEn}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Mobile Cards */}
           <div className="space-y-3 md:hidden">
             {filteredRows.map((row) => (

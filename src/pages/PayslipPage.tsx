@@ -328,8 +328,8 @@ export const PayslipPage: React.FC = () => {
               </div>
               <p className="pt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                 {isAr
-                  ? 'وفق قانون الحماية الاجتماعية (52/2023 — جميع الفروع مفعّلة حتى يوليو 2025): استقطاع الموظف 8% (7.5% تقاعد + 0.5% أمان وظيفي)، بينما تتحمل جهة العمل 14.5% إضافية (11% تقاعد + 0.5% أمان + 1% إصابات عمل + 1% أمومة + 1% إجازات مرضية وغير اعتيادية).'
-                  : 'Per Oman Social Protection Law (52/2023 — all branches active as of Jul 2025): Employee pays 8% (7.5% Pension + 0.5% Job Security); Employer pays 14.5% (11% Pension + 0.5% Job Security + 1% Work Injury + 1% Maternity + 1% Sick Leave).'}
+                  ? 'وفق قانون الحماية الاجتماعية (52/2023 والمرسوم 60/2025 — مفعّل بالكامل منذ 19 يوليو 2026): استقطاع الموظف 8% (7.5% تقاعد + 0.5% أمان وظيفي)، بينما تتحمل جهة العمل 14.5% إضافية (11% تقاعد + 0.5% أمان + 1% إصابات عمل + 1% أمومة + 1% إجازات مرضية وغير اعتيادية).'
+                  : 'Per Oman Social Protection Law (52/2023 & RD 60/2025 — fully active since 19 Jul 2026): Employee pays 8% (7.5% Pension + 0.5% Job Security); Employer pays 14.5% (11% Pension + 0.5% Job Security + 1% Work Injury + 1% Maternity + 1% Sick Leave).'}
               </p>
             </div>
           </div>
