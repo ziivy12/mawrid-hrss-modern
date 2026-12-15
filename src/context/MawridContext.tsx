@@ -86,7 +86,7 @@ function loadInitialState(): PersistedState {
 
 interface MawridContextValue {
   isAuthenticated: boolean;
-  loginDemo: () => void;
+  loginDemo: (username?: string, password?: string) => boolean;
   logoutDemo: () => void;
   activePage: NavPageId;
   setActivePage: (page: NavPageId) => void;
@@ -139,7 +139,13 @@ const MawridContext = createContext<MawridContextValue | null>(null);
 
 export const MawridProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, setState] = useState<PersistedState>(loadInitialState);
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('mawrid_v2_auth') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [activePage, setActivePage] = useState<NavPageId>('dashboard');
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
@@ -767,12 +773,48 @@ export const MawridProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     pushToast('تمت إعادة ضبط البيانات التجريبية / Demo data reset', undefined, 'info');
   }, [pushToast]);
 
+  const loginDemo = useCallback(
+    (username?: string, password?: string): boolean => {
+      if (username !== undefined || password !== undefined) {
+        if ((username ?? '').trim() !== '12345678' || (password ?? '') !== '12345678') {
+          return false;
+        }
+      }
+      try {
+        sessionStorage.setItem('mawrid_v2_auth', 'true');
+      } catch {
+        // ignore
+      }
+      setIsAuthenticated(true);
+      setActivePage('dashboard');
+      pushToast(
+        state.preferences.language === 'ar'
+          ? 'تم تسجيل الدخول بنجاح'
+          : 'Signed in successfully',
+        state.preferences.language === 'ar'
+          ? 'مرحباً بك في بوابة مورد 2.0 التجريبية'
+          : 'Welcome to Mawrid 2.0 Demo Portal'
+      );
+      return true;
+    },
+    [pushToast, state.preferences.language]
+  );
+
+  const logoutDemo = useCallback(() => {
+    try {
+      sessionStorage.removeItem('mawrid_v2_auth');
+    } catch {
+      // ignore
+    }
+    setIsAuthenticated(false);
+  }, []);
+
   return (
     <MawridContext.Provider
       value={{
         isAuthenticated,
-        loginDemo: () => setIsAuthenticated(true),
-        logoutDemo: () => setIsAuthenticated(false),
+        loginDemo,
+        logoutDemo,
         activePage,
         setActivePage,
         profile: state.profile,

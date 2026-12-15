@@ -404,13 +404,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 )}
               </button>
 
-              {/* Preview Modern Login (md+) */}
+              {/* Sign Out (md+) */}
               <button
                 onClick={logoutDemo}
                 className="hidden h-9 items-center gap-1.5 rounded-xl bg-[#1D4A6D] px-3 text-xs font-semibold text-white transition hover:bg-[#153A57] md:inline-flex"
               >
                 <LogOut className="h-3.5 w-3.5" />
-                <span>{t.loginPreview}</span>
+                <span>{t.logout}</span>
               </button>
             </div>
           </div>
