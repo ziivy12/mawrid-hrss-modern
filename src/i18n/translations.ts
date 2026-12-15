@@ -1,0 +1,185 @@
+import type { Language, NavPageId } from '../types/hrss';
+
+export const navMeta: Record<
+  NavPageId,
+  { ar: string; en: string; descAr: string; descEn: string; group: 'core' | 'requests' | 'reports' | 'system' }
+> = {
+  dashboard: {
+    ar: 'لوحة التحكم الرئيسية',
+    en: 'Dashboard',
+    descAr: 'نظرة شاملة على رصيد الإجازات والراتب والطلبات النشطة',
+    descEn: 'Overview of leave balance, payroll, and active requests',
+    group: 'core',
+  },
+  'personal-info': {
+    ar: 'البيانات الشخصية',
+    en: 'Personal Information',
+    descAr: 'الملف الوظيفي، أرقام التواصل، والعناوين العُمانية',
+    descEn: 'Basic details, phone numbers, and Oman addresses',
+    group: 'core',
+  },
+  payslip: {
+    ar: 'قسيمة الراتب',
+    en: 'Payslip',
+    descAr: 'كشف الراتب الشهري، تفاصيل البدلات والاستقطاعات، والتصدير',
+    descEn: 'Monthly salary breakdown, allowances, deductions & PDF export',
+    group: 'core',
+  },
+  absence: {
+    ar: 'إدارة الإجازات',
+    en: 'Absence Management',
+    descAr: 'تقديم الإجازات (19 نوعاً رسمياً) ومتابعة أرصدة الاستحقاق',
+    descEn: 'Submit leaves (19 statutory types) & view entitlement balances',
+    group: 'core',
+  },
+  'hr-letter': {
+    ar: 'خطاب الموارد البشرية',
+    en: 'HR Letter',
+    descAr: 'إصدار شهادات الراتب والخبرة وخطابات البنوك والسفارات فوراً',
+    descEn: 'Instant salary certificates, bank letters & employment verification',
+    group: 'requests',
+  },
+  'national-id': {
+    ar: 'تحديث البطاقة المدنية',
+    en: 'Update National ID Expiry',
+    descAr: 'تحديث تاريخ انتهاء البطاقة الشخصية وإرفاق النسخة الجديدة',
+    descEn: 'Renew civil ID expiry date & attach updated scan',
+    group: 'requests',
+  },
+  'transaction-monitor': {
+    ar: 'متابعة المعاملات',
+    en: 'Transaction Monitor',
+    descAr: 'تتبع مسار الموافقات والطلبات لحظياً خطوة بخطوة',
+    descEn: 'Live visual approval tracker for all self-service transactions',
+    group: 'requests',
+  },
+  worklist: {
+    ar: 'قائمة المهام والإشعارات',
+    en: 'Worklist & Vacation Rules',
+    descAr: 'الإشعارات الرسمية وقواعد التفويض التلقائي أثناء الإجازة',
+    descEn: 'Official notifications & automatic delegation rules',
+    group: 'requests',
+  },
+  'voluntary-termination': {
+    ar: 'إنهاء الخدمة الاختياري',
+    en: 'Voluntary Termination',
+    descAr: 'حاسبة فترة الإشعار وتقديم طلب الاستقالة وإخلاء الطرف',
+    descEn: 'Notice period calculator, resignation workflow & clearance checklist',
+    group: 'requests',
+  },
+  reports: {
+    ar: 'التقارير وعرض الطلبات',
+    en: 'Reports & View Requests',
+    descAr: 'تقرير الإجازات المرضية التفصيلي وإدارة التقارير المجدولة',
+    descEn: 'Oman Sick Leave Details Report & scheduled concurrent requests',
+    group: 'reports',
+  },
+  guide: {
+    ar: 'دليل استخدام مورد',
+    en: 'Mawred Guide (SS)',
+    descAr: 'الشروحات التفاعلية ومقارنة النظام المطور بالنسخة القديمة',
+    descEn: 'Self-service guides, FAQs & Legacy vs. Modern comparison',
+    group: 'reports',
+  },
+  preferences: {
+    ar: 'التفضيلات وإمكانية الوصول',
+    en: 'Preferences & Accessibility',
+    descAr: 'اللغة، المظهر، خيارات إمكانية الوصول، وإعادة ضبط البيانات التجريبية',
+    descEn: 'Language, theme, accessibility modes & demo data reset',
+    group: 'system',
+  },
+};
+
+export const uiText = {
+  ar: {
+    appName: 'مورد 2.0',
+    appSubtitle: 'نظام الموارد البشرية والرواتب — وزارة العمل (عُمان)',
+    responsibility: 'الخدمة الذاتية للموظف — عُمان',
+    sandboxBanner:
+      'بيئة تطوير تجريبية (نسخة محسّنة) — جميع البيانات المعروضة وهمية 100% لأغراض التطوير والعرض فقط',
+    searchPlaceholder: 'بحث سريع في الخدمات، الإجازات، الإشعارات... (Ctrl+K)',
+    groups: {
+      core: 'الخدمات الأساسية',
+      requests: 'الطلبات والموافقات',
+      reports: 'التقارير والدليل',
+      system: 'النظام',
+    },
+    currency: 'ر.ع',
+    days: 'يوم',
+    hours: 'ساعة',
+    logout: 'تسجيل الخروج',
+    loginPreview: 'شاشة الدخول',
+    privacyHide: 'إخفاء المبالغ',
+    privacyShow: 'إظهار المبالغ',
+    resetDemo: 'إعادة ضبط البيانات التجريبية',
+    save: 'حفظ',
+    cancel: 'إلغاء',
+    close: 'إغلاق',
+    submit: 'تقديم الطلب',
+    saveDraft: 'حفظ كمسودة',
+    print: 'طباعة / PDF',
+    exportCsv: 'تصدير CSV',
+    clearFilters: 'مسح الفلاتر',
+    noResults: 'لا توجد نتائج مطابقة للبحث',
+    statusLabels: {
+      Approved: 'معتمد',
+      'Pending Approval': 'بانتظار الموافقة',
+      'Return For Correction': 'مُعاد للتصحيح',
+      'Saved For Later': 'محفوظ كمسودة',
+      'Work in Progress': 'قيد الإجراء',
+      Completed: 'مكتمل',
+      Confirmed: 'مؤكدة',
+      Planned: 'مخططة',
+    },
+  },
+  en: {
+    appName: 'Mawrid 2.0',
+    appSubtitle: 'Human Resources & Payroll — Ministry of Labour (Oman)',
+    responsibility: 'Oman Employee Self-Service Basic',
+    sandboxBanner:
+      'Development Sandbox (Modernized Concept) — 100% Synthetic Mock Data for Development & Showcase Only',
+    searchPlaceholder: 'Quick search modules, leaves, notifications... (Ctrl+K)',
+    groups: {
+      core: 'Core Self-Service',
+      requests: 'Requests & Approvals',
+      reports: 'Reports & Knowledge Base',
+      system: 'System',
+    },
+    currency: 'OMR',
+    days: 'days',
+    hours: 'hrs',
+    logout: 'Sign Out',
+    loginPreview: 'Login View',
+    privacyHide: 'Mask Amounts',
+    privacyShow: 'Show Amounts',
+    resetDemo: 'Reset Demo Data',
+    save: 'Save',
+    cancel: 'Cancel',
+    close: 'Close',
+    submit: 'Submit Request',
+    saveDraft: 'Save Draft',
+    print: 'Print / PDF',
+    exportCsv: 'Export CSV',
+    clearFilters: 'Clear Filters',
+    noResults: 'No matching records found',
+    statusLabels: {
+      Approved: 'Approved',
+      'Pending Approval': 'Pending Approval',
+      'Return For Correction': 'Return For Correction',
+      'Saved For Later': 'Saved For Later',
+      'Work in Progress': 'Work in Progress',
+      Completed: 'Completed',
+      Confirmed: 'Confirmed',
+      Planned: 'Planned',
+    },
+  },
+} as const;
+
+export function formatOMR(amount: number, lang: Language, hidden = false): string {
+  if (hidden) return lang === 'ar' ? '•••••• ر.ع' : 'OMR ••••••';
+  const formatted = amount.toLocaleString('en-US', {
+    minimumFractionDigits: 3,
+    maximumFractionDigits: 3,
+  });
+  return lang === 'ar' ? `${formatted} ر.ع` : `OMR ${formatted}`;
+}
