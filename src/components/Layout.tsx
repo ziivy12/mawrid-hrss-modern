@@ -21,7 +21,6 @@ import {
   LogOut,
   Menu,
   X,
-  Star,
   CheckCircle2,
   Info,
   AlertTriangle,
@@ -147,34 +146,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <span>{preferences.theme === 'dark' ? (isAr ? 'نهاري' : 'Light') : isAr ? 'ليلي' : 'Dark'}</span>
         </button>
       </div>
-
-      {/* Favorites Strip */}
-      {preferences.favorites.length > 0 && (
-        <div className="border-b border-white/10 px-4 py-3">
-          <div className="mb-2 flex items-center gap-1.5 px-1 text-[10px] font-semibold uppercase tracking-wider text-sky-300/90">
-            <Star className="h-3 w-3 fill-sky-300 text-sky-300" />
-            <span>{isAr ? 'المفضلة السريعة' : 'Favorites'}</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {preferences.favorites.map((favId) => (
-              <button
-                key={favId}
-                onClick={() => {
-                  setActivePage(favId);
-                  setMobileMenuOpen(false);
-                }}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
-                  activePage === favId
-                    ? 'bg-sky-400 font-bold text-slate-950'
-                    : 'bg-white/10 text-blue-100 hover:bg-white/15'
-                }`}
-              >
-                {isAr ? navMeta[favId].ar : navMeta[favId].en}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Navigation Groups */}
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">

@@ -4,21 +4,16 @@ import {
   Moon,
   Sun,
   Eye,
-  Star,
   RotateCcw,
   BellRing,
-  Check,
 } from 'lucide-react';
 import { useMawrid } from '../context/MawridContext';
-import { navMeta } from '../i18n/translations';
-import type { AccessibilityMode, NavPageId } from '../types/hrss';
+import type { AccessibilityMode } from '../types/hrss';
 
 export const PreferencesPage: React.FC = () => {
-  const { preferences, updatePreferences, toggleFavorite, resetDemoData } = useMawrid();
+  const { preferences, updatePreferences, resetDemoData } = useMawrid();
   const lang = preferences.language;
   const isAr = lang === 'ar';
-
-  const allPages = (Object.keys(navMeta) as NavPageId[]).filter((p) => p !== 'preferences');
 
   return (
     <div className="space-y-5 sm:space-y-6">
@@ -28,8 +23,8 @@ export const PreferencesPage: React.FC = () => {
         </h1>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
           {isAr
-            ? 'تخصيص اللغة، الوضع الليلي، خيارات إمكانية الوصول، والمفضلة السريعة'
-            : 'Customize language, dark mode, accessibility options, quick favorites & sandbox reset'}
+            ? 'تخصيص اللغة، الوضع الليلي، خيارات إمكانية الوصول، وقنوات التنبيهات'
+            : 'Customize language, dark mode, accessibility options & notification channels'}
         </p>
       </div>
 
@@ -133,46 +128,15 @@ export const PreferencesPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Favorites & Notifications & Reset */}
-        <section className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+        {/* Notifications & Reset */}
+        <section className="flex flex-col justify-between space-y-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6">
           <div>
-            <h2 className="mb-2 flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-              <Star className="h-4 w-4 fill-sky-400 text-sky-500" />
-              {isAr ? 'إدارة المفضلة السريعة' : 'Manage Quick Favorites'}
-            </h2>
-            <p className="mb-3 text-xs text-slate-500">
-              {isAr
-                ? 'اختر الخدمات التي تظهر في الشريط العلوي للقائمة الجانبية'
-                : 'Select modules pinned to the sidebar quick-access strip'}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {allPages.map((id) => {
-                const active = preferences.favorites.includes(id);
-                return (
-                  <button
-                    key={id}
-                    onClick={() => toggleFavorite(id)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                      active
-                        ? 'border-[#1D4A6D] bg-blue-50 text-[#102A43] dark:border-sky-400/50 dark:bg-sky-500/15 dark:text-sky-200'
-                        : 'border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    {active && <Check className="h-3 w-3" />}
-                    {isAr ? navMeta[id].ar : navMeta[id].en}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
-            <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+            <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
               <BellRing className="h-4 w-4 text-[#1D4A6D] dark:text-sky-400" />
               {isAr ? 'قنوات التنبيهات' : 'Notification Channels'}
-            </h3>
+            </h2>
             <div className="space-y-2.5 text-xs">
-              <label className="flex items-center justify-between rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+              <label className="flex items-center justify-between rounded-xl bg-slate-50 p-3.5 dark:bg-slate-800/60">
                 <span className="font-semibold">
                   {isAr ? 'إشعارات البريد الإلكتروني المؤسسي' : 'Organization Email Alerts'}
                 </span>
@@ -183,7 +147,7 @@ export const PreferencesPage: React.FC = () => {
                   className="rounded text-[#1D4A6D]"
                 />
               </label>
-              <label className="flex items-center justify-between rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+              <label className="flex items-center justify-between rounded-xl bg-slate-50 p-3.5 dark:bg-slate-800/60">
                 <span className="font-semibold">
                   {isAr ? 'الرسائل النصية القصيرة (SMS)' : 'SMS Alerts for Approvals & Payslips'}
                 </span>
